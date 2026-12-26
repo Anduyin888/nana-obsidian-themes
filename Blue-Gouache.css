@@ -1,0 +1,1575 @@
+/* Blue Gouache 1.0.2 — NANA · CSS edition without portrait */
+
+/* ---------------------------------------------
+   Shared metrics
+   --------------------------------------------- */
+
+body {
+  --gouache-radius-mat: 32px;
+  --gouache-radius-sheet: 28px;
+  --gouache-radius-card: 18px;
+  --gouache-radius-pill: 999px;
+  --gouache-studio-inset: 16px;
+  --gouache-gutter: 14px;
+
+  --font-interface-theme: "Plus Jakarta Sans", "Manrope", ui-sans-serif, system-ui, "PingFang SC", "Hiragino Sans GB", "Hiragino Sans", "STHeiti", "Heiti SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", sans-serif;
+  --font-text-theme: "Plus Jakarta Sans", "Manrope", ui-sans-serif, system-ui, "PingFang SC", "Hiragino Sans GB", "Hiragino Sans", "STHeiti", "Heiti SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", sans-serif;
+  --font-monospace-theme: "IBM Plex Mono", "Noto Sans Mono CJK SC", "Noto Sans Mono", ui-monospace, monospace;
+  --font-text-size: 16px;
+  --line-height: 1.75;
+  --line-width: 42rem;
+
+  --radius-s: 10px;
+  --radius-m: 14px;
+  --radius-l: 18px;
+  --radius-xl: 32px;
+
+  --tab-radius-active: var(--gouache-radius-pill);
+  --tab-font-weight: 500;
+  --tab-font-size: 13px;
+  --header-height: 48px;
+
+  --checkbox-radius: var(--gouache-radius-pill);
+  --checkbox-size: 18px;
+  --toggle-radius: var(--gouache-radius-pill);
+
+  --prompt-border-width: 0;
+  --modal-radius: 28px;
+  --modal-border-width: 0;
+
+  --input-radius: var(--gouache-radius-pill);
+  --input-border-width: 0;
+  --button-radius: var(--gouache-radius-pill);
+
+  --h1-size: 1.7em;
+  --h2-size: 1.28em;
+  --h3-size: 1.12em;
+  --h4-size: 1.04em;
+  --h5-size: 1em;
+  --h6-size: 0.94em;
+  --h1-weight: 500;
+  --h2-weight: 500;
+  --h3-weight: 500;
+  --h4-weight: 500;
+  --h5-weight: 500;
+  --h6-weight: 500;
+  --h1-line-height: 1.35;
+  --h2-line-height: 1.4;
+  --h3-line-height: 1.45;
+
+  --bold-weight: 600;
+  --normal-weight: 400;
+
+  --p-spacing: 1.2em;
+  --heading-spacing: 1.7em;
+
+  --icon-color: var(--gouache-text-muted);
+  --icon-color-hover: var(--gouache-text-title);
+  --icon-color-active: var(--gouache-cobalt);
+  --icon-color-focused: var(--gouache-cobalt);
+
+  --divider-color: transparent;
+  --hr-color: transparent;
+  --hr-thickness: 0;
+
+  --caret-color: var(--gouache-cobalt);
+  --cursor-line-background: var(--gouache-cursor-line);
+
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: var(--gouache-scroll-thumb);
+  --scrollbar-active-thumb-bg: var(--gouache-cobalt);
+
+  --embed-border-start: 0;
+  --blockquote-border-thickness: 0;
+  --blockquote-background-color: transparent;
+
+  --swatch-shadow: none;
+
+  --gouache-grain:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch' seed='11'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* ---------------------------------------------
+   Light — cream drawing paper, dusty slate-blue mat
+   --------------------------------------------- */
+
+.theme-light {
+  --gouache-paper: #FDFAF9;
+  --gouache-paper-alt: #FCFAFA;
+  --gouache-sheet: #FFF8F3;
+  --gouache-card: #FFF6EE;
+  --gouache-card-wash: #F3EDE6;
+  --gouache-knob: #FFFCF9;
+
+  --gouache-mat: #C2C3CC;
+  --gouache-mat-mid: #CECED6;
+  --gouache-mat-deep: #B0B1BB;
+  --gouache-mat-soft: #E8E7EC;
+  --gouache-mat-rgb: 194, 195, 204;
+
+  --gouache-cobalt: #1A4395;
+  --gouache-cobalt-mid: #163A82;
+  --gouache-cobalt-deep: #0E2E70;
+  --gouache-cobalt-rgb: 26, 67, 149;
+  --gouache-hair-dark: #0B1433;
+  --gouache-shirt: #1C5EB8;
+  --gouache-shirt-rgb: 28, 94, 184;
+  --gouache-hair-mid: #5980AC;
+  --gouache-hair-mid-rgb: 89, 128, 172;
+
+  --gouache-olive: #8B8752;
+  --gouache-olive-deep: #716D58;
+  --gouache-olive-soft: #E8E6D4;
+  --gouache-olive-rgb: 139, 135, 82;
+
+  --gouache-yolk: #F1CC0A;
+  --gouache-yolk-deep: #E7C714;
+  --gouache-yolk-rgb: 241, 204, 10;
+
+  --gouache-blush: #FDAD94;
+  --gouache-blush-soft: #FDE8E0;
+  --gouache-blush-rgb: 253, 173, 148;
+
+  --gouache-ink: #2A2724;
+  --gouache-text-title: #2A2724;
+  --gouache-text-body: #3D3834;
+  --gouache-text-muted: #5C5550;
+  --gouache-text-faint: #7A726C;
+  --gouache-text-on-cobalt: #FDFAF9;
+  --gouache-text-on-mat: #2A2724;
+  --gouache-text-on-mat-muted: #3D3834;
+  --gouache-text-on-mat-faint: #5C5550;
+  --gouache-text-on-active: #FDFAF9;
+
+  --gouache-active: var(--gouache-cobalt);
+  --gouache-active-hover: var(--gouache-cobalt-mid);
+  --gouache-eye: var(--gouache-yolk);
+
+  --gouache-scroll-thumb: rgba(26, 67, 149, 0.22);
+  --gouache-cursor-line: rgba(26, 67, 149, 0.05);
+
+  --gouache-shadow-mat:
+    0 16px 40px rgba(11, 20, 51, 0.13),
+    0 4px 10px rgba(11, 20, 51, 0.06);
+  --gouache-shadow-sheet:
+    0 14px 36px rgba(42, 39, 36, 0.10),
+    0 4px 10px rgba(42, 39, 36, 0.05);
+  --gouache-shadow-soft:
+    0 6px 16px rgba(42, 39, 36, 0.08);
+  --gouache-shadow-card:
+    0 4px 12px rgba(42, 39, 36, 0.06);
+  --gouache-shadow-knob:
+    0 2px 6px rgba(42, 39, 36, 0.16);
+  --gouache-ring-active: 0 0 0 1.25px rgba(11, 20, 51, 0.35);
+
+  --accent-h: 221;
+  --accent-s: 70%;
+  --accent-l: 34%;
+  --color-accent: var(--gouache-cobalt);
+  --color-accent-1: var(--gouache-cobalt-mid);
+  --color-accent-2: var(--gouache-cobalt-deep);
+  --interactive-accent: var(--gouache-cobalt);
+  --interactive-accent-hover: var(--gouache-cobalt-mid);
+  --interactive-accent-rgb: var(--gouache-cobalt-rgb);
+  --text-on-accent: var(--gouache-text-on-cobalt);
+  --text-on-accent-inverted: var(--gouache-text-title);
+
+  --background-primary: transparent;
+  --background-primary-alt: var(--gouache-card-wash);
+  --background-secondary: transparent;
+  --background-secondary-alt: var(--gouache-card);
+  --background-modifier-hover: rgba(26, 67, 149, 0.07);
+  --background-modifier-active-hover: rgba(26, 67, 149, 0.11);
+  --background-modifier-border: transparent;
+  --background-modifier-border-hover: transparent;
+  --background-modifier-border-focus: transparent;
+  --background-modifier-error: var(--gouache-blush);
+  --background-modifier-success: var(--gouache-olive);
+  --background-modifier-message: var(--gouache-card);
+  --background-modifier-form-field: var(--gouache-card-wash);
+  --background-modifier-cover: rgba(253, 250, 249, 0.64);
+
+  --text-normal: var(--gouache-text-body);
+  --text-muted: var(--gouache-text-muted);
+  --text-faint: var(--gouache-text-faint);
+  --text-accent: var(--gouache-shirt);
+  --text-accent-hover: var(--gouache-cobalt);
+  --text-error: #B56A58;
+  --text-success: var(--gouache-olive-deep);
+  --text-selection: rgba(28, 94, 184, 0.18);
+  --text-highlight-bg: rgba(139, 135, 82, 0.22);
+  --italic-color: var(--gouache-text-body);
+  --bold-color: var(--gouache-text-title);
+
+  --titlebar-background: var(--gouache-paper);
+  --titlebar-background-focused: var(--gouache-paper);
+  --titlebar-text-color-focused: var(--gouache-text-title);
+  --titlebar-text-color: var(--gouache-text-muted);
+
+  --ribbon-background: transparent;
+  --ribbon-background-collapsed: transparent;
+  --tab-container-background: transparent;
+  --tab-background: var(--gouache-card);
+  --tab-background-active: var(--gouache-active);
+  --tab-text-color: var(--gouache-text-muted);
+  --tab-text-color-active: var(--gouache-text-on-active);
+  --tab-text-color-focused: var(--gouache-text-on-active);
+  --tab-outline-color: transparent;
+  --tab-divider-color: transparent;
+  --tab-radius: var(--gouache-radius-pill);
+
+  --nav-item-background-hover: rgba(255, 248, 243, 0.22);
+  --nav-item-background-active: var(--gouache-active);
+  --nav-item-background-selected: var(--gouache-active);
+  --nav-item-color: var(--gouache-text-on-mat);
+  --nav-item-color-hover: var(--gouache-hair-dark);
+  --nav-item-color-active: var(--gouache-text-on-active);
+  --nav-item-color-selected: var(--gouache-text-on-active);
+  --nav-item-color-highlighted: var(--gouache-cobalt-deep);
+  --nav-indentation-guide-color: rgba(26, 36, 56, 0.16);
+  --nav-collapse-icon-color: var(--gouache-text-on-mat-faint);
+  --nav-heading-color: var(--gouache-text-on-mat-faint);
+  --nav-heading-weight: 500;
+
+  --interactive-normal: var(--gouache-card);
+  --interactive-hover: var(--gouache-sheet);
+  --interactive-success: var(--gouache-olive);
+
+  --code-background: var(--gouache-card-wash);
+  --code-normal: var(--gouache-text-body);
+  --code-comment: var(--gouache-text-faint);
+  --code-function: var(--gouache-shirt);
+  --code-keyword: var(--gouache-cobalt);
+  --code-property: var(--gouache-olive-deep);
+  --code-punctuation: var(--gouache-text-muted);
+  --code-string: var(--gouache-olive-deep);
+  --code-tag: var(--gouache-shirt);
+  --code-value: var(--gouache-cobalt-mid);
+
+  --table-header-background: var(--gouache-card-wash);
+  --table-header-background-hover: var(--gouache-mat-soft);
+  --table-row-even-background: transparent;
+  --table-row-odd-background: transparent;
+  --table-row-background-hover: rgba(26, 67, 149, 0.05);
+  --table-border-color: rgba(26, 67, 149, 0.12);
+
+  --checklist-done-color: var(--gouache-text-muted);
+  --checkbox-color: var(--gouache-cobalt);
+  --checkbox-color-hover: var(--gouache-cobalt-mid);
+  --checkbox-border-color: transparent;
+  --checkbox-border-color-hover: transparent;
+  --checkbox-marker-color: var(--gouache-text-on-cobalt);
+
+  --slider-track-background: var(--gouache-card-wash);
+  --slider-thumb-border-width: 0;
+  --slider-thumb-height: 18px;
+  --slider-thumb-width: 18px;
+  --slider-track-height: 8px;
+
+  --background-modifier-form-field-hover: var(--gouache-mat-soft);
+}
+
+/* ---------------------------------------------
+   Dark — deep cobalt studio, cream paper punctuation
+   --------------------------------------------- */
+
+.theme-dark {
+  --gouache-paper: #151C3A;
+  --gouache-paper-alt: #121830;
+  --gouache-sheet: #1C2544;
+  --gouache-card: #222C4E;
+  --gouache-card-wash: #2A3558;
+  --gouache-knob: #FFF8F3;
+
+  --gouache-mat: #3F4354;
+  --gouache-mat-mid: #4B5062;
+  --gouache-mat-deep: #343847;
+  --gouache-mat-soft: #383C4C;
+  --gouache-mat-rgb: 63, 67, 84;
+
+  --gouache-cobalt: #8AA9D9;
+  --gouache-cobalt-mid: #A3BDE6;
+  --gouache-cobalt-deep: #C5D4EE;
+  --gouache-cobalt-rgb: 138, 169, 217;
+  --gouache-hair-dark: #0B1433;
+  --gouache-shirt: #7BA3E0;
+  --gouache-shirt-rgb: 123, 163, 224;
+  --gouache-hair-mid: #7A9CC4;
+  --gouache-hair-mid-rgb: 122, 156, 196;
+
+  --gouache-olive: #C4BE86;
+  --gouache-olive-deep: #D4CE9A;
+  --gouache-olive-soft: #3A3A2C;
+  --gouache-olive-rgb: 196, 190, 134;
+
+  --gouache-yolk: #F1CC0A;
+  --gouache-yolk-deep: #E7C714;
+  --gouache-yolk-rgb: 241, 204, 10;
+
+  --gouache-blush: #E8B09A;
+  --gouache-blush-soft: #3E2E2C;
+  --gouache-blush-rgb: 232, 176, 154;
+
+  --gouache-ink: #F7F1EB;
+  --gouache-text-title: #F7F1EB;
+  --gouache-text-body: #E4DCD4;
+  --gouache-text-muted: #A89F96;
+  --gouache-text-faint: #8A827A;
+  --gouache-text-on-cobalt: #151C3A;
+  --gouache-text-on-mat: #EDE6DE;
+  --gouache-text-on-mat-muted: #D0CBC4;
+  --gouache-text-on-mat-faint: #B8C0C8;
+  --gouache-text-on-active: #2A2724;
+
+  --gouache-active: #FFF8F3;
+  --gouache-active-hover: #FDFAF9;
+  --gouache-eye: var(--gouache-yolk);
+
+  --gouache-scroll-thumb: rgba(255, 248, 243, 0.18);
+  --gouache-cursor-line: rgba(255, 248, 243, 0.04);
+
+  --gouache-shadow-mat:
+    0 16px 40px rgba(0, 0, 0, 0.42),
+    0 4px 10px rgba(0, 0, 0, 0.28);
+  --gouache-shadow-sheet:
+    0 16px 40px rgba(0, 0, 0, 0.38),
+    0 4px 10px rgba(0, 0, 0, 0.24);
+  --gouache-shadow-soft:
+    0 8px 18px rgba(0, 0, 0, 0.32);
+  --gouache-shadow-card:
+    0 6px 16px rgba(0, 0, 0, 0.28);
+  --gouache-shadow-knob:
+    0 2px 6px rgba(0, 0, 0, 0.45);
+  --gouache-ring-active: 0 0 0 1.25px rgba(241, 204, 10, 0.55);
+
+  --accent-h: 36;
+  --accent-s: 36%;
+  --accent-l: 94%;
+  --color-accent: var(--gouache-active);
+  --color-accent-1: var(--gouache-knob);
+  --color-accent-2: #F3EDE6;
+  --interactive-accent: var(--gouache-active);
+  --interactive-accent-hover: var(--gouache-active-hover);
+  --interactive-accent-rgb: 255, 248, 243;
+  --text-on-accent: var(--gouache-text-on-active);
+  --text-on-accent-inverted: var(--gouache-text-title);
+
+  --background-primary: transparent;
+  --background-primary-alt: var(--gouache-card-wash);
+  --background-secondary: transparent;
+  --background-secondary-alt: var(--gouache-card);
+  --background-modifier-hover: rgba(255, 248, 243, 0.06);
+  --background-modifier-active-hover: rgba(255, 248, 243, 0.1);
+  --background-modifier-border: transparent;
+  --background-modifier-border-hover: transparent;
+  --background-modifier-border-focus: transparent;
+  --background-modifier-error: var(--gouache-blush);
+  --background-modifier-success: var(--gouache-olive);
+  --background-modifier-message: var(--gouache-card);
+  --background-modifier-form-field: var(--gouache-card-wash);
+  --background-modifier-cover: rgba(21, 28, 58, 0.68);
+
+  --text-normal: var(--gouache-text-body);
+  --text-muted: var(--gouache-text-muted);
+  --text-faint: var(--gouache-text-faint);
+  --text-accent: var(--gouache-shirt);
+  --text-accent-hover: var(--gouache-cobalt-mid);
+  --text-error: #E8B09A;
+  --text-success: var(--gouache-olive);
+  --text-selection: rgba(123, 163, 224, 0.24);
+  --text-highlight-bg: rgba(196, 190, 134, 0.22);
+  --italic-color: var(--gouache-text-body);
+  --bold-color: var(--gouache-text-title);
+
+  --titlebar-background: var(--gouache-paper);
+  --titlebar-background-focused: var(--gouache-paper);
+  --titlebar-text-color-focused: var(--gouache-text-title);
+  --titlebar-text-color: var(--gouache-text-muted);
+
+  --ribbon-background: transparent;
+  --ribbon-background-collapsed: transparent;
+  --tab-container-background: transparent;
+  --tab-background: var(--gouache-card);
+  --tab-background-active: var(--gouache-active);
+  --tab-text-color: var(--gouache-text-muted);
+  --tab-text-color-active: var(--gouache-text-on-active);
+  --tab-text-color-focused: var(--gouache-text-on-active);
+  --tab-outline-color: transparent;
+  --tab-divider-color: transparent;
+  --tab-radius: var(--gouache-radius-pill);
+
+  --nav-item-background-hover: rgba(255, 248, 243, 0.08);
+  --nav-item-background-active: var(--gouache-active);
+  --nav-item-background-selected: var(--gouache-active);
+  --nav-item-color: var(--gouache-text-on-mat);
+  --nav-item-color-hover: var(--gouache-knob);
+  --nav-item-color-active: var(--gouache-text-on-active);
+  --nav-item-color-selected: var(--gouache-text-on-active);
+  --nav-item-color-highlighted: var(--gouache-yolk-deep);
+  --nav-indentation-guide-color: rgba(237, 230, 222, 0.12);
+  --nav-collapse-icon-color: var(--gouache-text-on-mat-faint);
+  --nav-heading-color: var(--gouache-text-on-mat-faint);
+  --nav-heading-weight: 500;
+
+  --interactive-normal: var(--gouache-card);
+  --interactive-hover: var(--gouache-sheet);
+  --interactive-success: var(--gouache-olive);
+
+  --code-background: var(--gouache-card-wash);
+  --code-normal: var(--gouache-text-body);
+  --code-comment: var(--gouache-text-faint);
+  --code-function: var(--gouache-shirt);
+  --code-keyword: var(--gouache-cobalt-mid);
+  --code-property: var(--gouache-olive);
+  --code-punctuation: var(--gouache-text-muted);
+  --code-string: var(--gouache-olive);
+  --code-tag: var(--gouache-shirt);
+  --code-value: var(--gouache-cobalt);
+
+  --table-header-background: var(--gouache-card-wash);
+  --table-header-background-hover: var(--gouache-mat-mid);
+  --table-row-even-background: transparent;
+  --table-row-odd-background: transparent;
+  --table-row-background-hover: rgba(255, 248, 243, 0.05);
+  --table-border-color: rgba(255, 248, 243, 0.08);
+
+  --checklist-done-color: var(--gouache-text-muted);
+  --checkbox-color: var(--gouache-yolk);
+  --checkbox-color-hover: var(--gouache-yolk-deep);
+  --checkbox-border-color: transparent;
+  --checkbox-border-color-hover: transparent;
+  --checkbox-marker-color: var(--gouache-hair-dark);
+
+  --slider-track-background: var(--gouache-card-wash);
+  --slider-thumb-border-width: 0;
+  --slider-thumb-height: 18px;
+  --slider-thumb-width: 18px;
+  --slider-track-height: 8px;
+
+  --background-modifier-form-field-hover: var(--gouache-mat-mid);
+}
+
+/* ---------------------------------------------
+   Studio canvas — cream drawing paper, no wrapping shell
+   --------------------------------------------- */
+
+body {
+  background-color: var(--gouache-paper) !important;
+  letter-spacing: 0.01em;
+}
+
+.app-container,
+.horizontal-main-container,
+.workspace,
+.workspace-split,
+.workspace-split.mod-horizontal,
+.workspace-split.mod-vertical,
+.workspace-tabs,
+.workspace-tab-container {
+  background-color: transparent;
+}
+
+.app-container {
+  background-color: var(--gouache-paper) !important;
+  background-image:
+    radial-gradient(ellipse at 16% 10%, rgba(194, 195, 204, 0.22), transparent 46%),
+    radial-gradient(ellipse at 88% 86%, rgba(254, 235, 219, 0.35), transparent 52%);
+  position: relative;
+}
+
+.theme-dark .app-container {
+  background-image:
+    radial-gradient(ellipse at 16% 10%, rgba(63, 67, 84, 0.55), transparent 46%),
+    radial-gradient(ellipse at 88% 86%, rgba(11, 20, 51, 0.7), transparent 52%);
+}
+
+.app-container::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background-image: var(--gouache-grain);
+  background-size: 240px 240px;
+  opacity: 0.04;
+  mix-blend-mode: multiply;
+  z-index: 0;
+}
+
+.theme-dark .app-container::before {
+  opacity: 0.10;
+  mix-blend-mode: overlay;
+}
+
+.horizontal-main-container {
+  position: relative;
+  z-index: 1;
+  margin: var(--gouache-studio-inset);
+  background: transparent;
+}
+
+.titlebar,
+.titlebar-inner,
+.titlebar-button-container,
+.workspace-drawer-header {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* ---------------------------------------------
+   Ribbon — quiet tools sitting in the paper margin
+   --------------------------------------------- */
+
+.workspace-ribbon.mod-left {
+  background: transparent !important;
+  border: none !important;
+  margin: 4px 0 4px 2px;
+  padding-top: 8px;
+  width: 48px;
+}
+
+.workspace-ribbon.mod-left.is-collapsed {
+  margin-left: 0;
+}
+
+.workspace-ribbon .sidebar-toggle-button,
+.workspace-ribbon .sidebar-toggle-button.mod-left {
+  background: transparent !important;
+}
+
+.workspace-ribbon .clickable-icon,
+.side-dock-settings .clickable-icon,
+.side-dock-actions .clickable-icon {
+  border-radius: var(--gouache-radius-pill);
+  color: var(--gouache-text-muted);
+  background: transparent;
+}
+
+.workspace-ribbon .clickable-icon:hover,
+.side-dock-settings .clickable-icon:hover {
+  background: var(--gouache-card) !important;
+  color: var(--gouache-text-title);
+  box-shadow: var(--gouache-shadow-soft);
+}
+
+.workspace-ribbon .clickable-icon.is-active {
+  background: var(--gouache-active) !important;
+  color: var(--gouache-text-on-active) !important;
+  box-shadow: var(--gouache-shadow-soft), var(--gouache-ring-active);
+}
+
+.workspace-ribbon-collapse-btn {
+  background: transparent !important;
+}
+
+/* ---------------------------------------------
+   Sidebar — the dusty slate-blue painted mat
+   --------------------------------------------- */
+
+.workspace-split.mod-horizontal.mod-left-split {
+  background: transparent;
+  padding: 0;
+  margin: 0 4px 0 0;
+}
+
+.workspace-split.mod-horizontal.mod-right-split {
+  background: transparent;
+  margin: 0 0 0 4px;
+}
+
+.workspace-split.mod-vertical.mod-root {
+  background: transparent;
+}
+
+.workspace .mod-root .workspace-split.mod-vertical,
+.workspace .mod-root .workspace-split.mod-horizontal {
+  background: transparent;
+  gap: var(--gouache-gutter);
+}
+
+.workspace .mod-root .workspace-split.mod-horizontal > .workspace-tabs,
+.workspace .mod-root .workspace-split.mod-vertical > .workspace-tabs {
+  background: transparent;
+}
+
+.mod-left-split > .workspace-tabs,
+.mod-right-split > .workspace-tabs {
+  background-color: var(--gouache-mat) !important;
+  background-image:
+    linear-gradient(180deg, rgba(255, 248, 243, 0.42), transparent 44%);
+  border-radius: var(--gouache-radius-mat);
+  box-shadow: var(--gouache-shadow-mat);
+  margin: 2px 6px 8px 4px;
+  border: none !important;
+  position: relative;
+}
+
+.theme-dark .mod-left-split > .workspace-tabs,
+.theme-dark .mod-right-split > .workspace-tabs {
+  background-image:
+    linear-gradient(180deg, rgba(75, 80, 98, 0.50), transparent 48%);
+}
+
+.mod-right-split > .workspace-tabs {
+  background-color: var(--gouache-mat-mid) !important;
+  margin: 2px 4px 8px 6px;
+}
+
+.mod-left-split > .workspace-tabs::after,
+.mod-right-split > .workspace-tabs::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: var(--gouache-grain);
+  background-size: 200px 200px;
+  opacity: 0.08;
+  mix-blend-mode: multiply;
+  z-index: 2;
+}
+
+.theme-dark .mod-left-split > .workspace-tabs::after,
+.theme-dark .mod-right-split > .workspace-tabs::after {
+  opacity: 0.12;
+  mix-blend-mode: overlay;
+}
+
+.workspace .mod-root .workspace-tabs {
+  background: transparent;
+  margin: 0 8px 8px 8px;
+  border: none;
+}
+
+.workspace-tab-container,
+.workspace-leaf,
+.workspace-leaf-content,
+.view-content,
+.markdown-source-view,
+.markdown-source-view.mod-cm6 .cm-editor,
+.markdown-source-view.mod-cm6 .cm-scroller,
+.markdown-preview-view,
+.markdown-reading-view,
+.nav-files-container,
+.nav-header,
+.search-result-container,
+.outline,
+.tag-container,
+.view-header {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.workspace .mod-root .workspace-tab-container {
+  background-color: var(--gouache-sheet) !important;
+  border-radius: var(--gouache-radius-sheet);
+  box-shadow: var(--gouache-shadow-sheet);
+  position: relative;
+}
+
+.view-header {
+  background: transparent !important;
+  border: none !important;
+  height: auto;
+}
+
+.view-header-title {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--gouache-text-title);
+}
+
+.view-action {
+  border-radius: var(--gouache-radius-pill);
+}
+
+/* ---------------------------------------------
+   Split gutters — still draggable; tint only on hover
+   --------------------------------------------- */
+
+.workspace-leaf-resize-handle,
+.workspace-split.mod-horizontal > .workspace-leaf-resize-handle,
+.workspace-split.mod-vertical > .workspace-leaf-resize-handle {
+  background: transparent;
+}
+
+.workspace-leaf-resize-handle:hover,
+.workspace-split.mod-horizontal > .workspace-leaf-resize-handle:hover,
+.workspace-split.mod-vertical > .workspace-leaf-resize-handle:hover {
+  background: rgba(var(--gouache-hair-mid-rgb), 0.45);
+}
+
+/* ---------------------------------------------
+   Tabs — separate floating capsules, not a connected bar
+   --------------------------------------------- */
+
+.workspace-tab-header-container {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 8px 8px 10px;
+  height: auto;
+}
+
+.workspace-tab-header-container-inner {
+  gap: 8px;
+  padding: 0 4px;
+  background: transparent !important;
+}
+
+.workspace-tab-header-container::after,
+.workspace-tab-header-container::before {
+  display: none !important;
+}
+
+.workspace-tab-header {
+  background: var(--gouache-card) !important;
+  border-radius: var(--gouache-radius-pill) !important;
+  box-shadow: var(--gouache-shadow-soft);
+  border: none !important;
+  padding: 0 4px;
+  margin: 0;
+}
+
+.workspace-tab-header.is-active,
+.workspace-tab-header.is-active.is-focused {
+  background: var(--gouache-active) !important;
+  color: var(--gouache-text-on-active) !important;
+  box-shadow: var(--gouache-shadow-soft), var(--gouache-ring-active);
+}
+
+.workspace-tab-header-inner,
+.workspace-tab-header-inner-title {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+}
+
+.workspace-tab-header.is-active .workspace-tab-header-inner-title::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--gouache-eye);
+  box-shadow: 0 0 0 2px rgba(var(--gouache-yolk-rgb), 0.28);
+  vertical-align: middle;
+  flex: 0 0 auto;
+}
+
+.workspace-tab-header-inner-close-button,
+.workspace-tab-header-new-tab,
+.workspace-tab-header-tab-list {
+  border-radius: var(--gouache-radius-pill);
+}
+
+.workspace-tab-header.is-active .workspace-tab-header-inner-close-button {
+  color: var(--gouache-text-on-active);
+  opacity: 0.55;
+}
+
+.mod-left-split .workspace-tab-header-container,
+.mod-right-split .workspace-tab-header-container {
+  padding-top: 10px;
+}
+
+/* ---------------------------------------------
+   File tree — open file is a cobalt / cream pill
+   with a tiny yolk-yellow eye dot
+   --------------------------------------------- */
+
+.nav-header {
+  padding: 8px 10px 4px;
+}
+
+.nav-buttons-container {
+  gap: 6px;
+  padding: 0 4px 8px;
+}
+
+.nav-action-button {
+  border-radius: var(--gouache-radius-pill);
+  color: var(--gouache-text-on-mat-muted);
+  background: transparent;
+}
+
+.nav-action-button.is-active,
+.nav-action-button:hover {
+  color: var(--gouache-text-on-mat);
+  background: rgba(255, 248, 243, 0.2);
+}
+
+.search-input-container input,
+.nav-files-container .search-input-container input {
+  background: rgba(255, 248, 243, 0.28) !important;
+  border-radius: var(--gouache-radius-pill) !important;
+  border: none !important;
+  box-shadow: none;
+  color: var(--gouache-text-on-mat);
+}
+
+.theme-dark .search-input-container input,
+.theme-dark .nav-files-container .search-input-container input {
+  background: rgba(15, 23, 48, 0.35) !important;
+}
+
+.nav-folder-title {
+  color: var(--gouache-text-on-mat-faint) !important;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  background: transparent !important;
+  border-radius: 10px;
+}
+
+.nav-folder.mod-root > .nav-folder-title {
+  color: var(--gouache-text-on-mat-faint) !important;
+  letter-spacing: 0.08em;
+}
+
+.nav-file-title,
+.nav-folder-title {
+  margin-left: 8px;
+  margin-right: 8px;
+}
+
+.nav-file-title {
+  border-radius: var(--gouache-radius-pill) !important;
+  color: var(--gouache-text-on-mat) !important;
+  padding-left: 14px;
+}
+
+.nav-file-title:hover,
+.nav-folder-title:hover {
+  background: rgba(255, 248, 243, 0.2) !important;
+}
+
+.nav-file-title.is-active,
+.nav-file-title.is-selected,
+.nav-file-title.is-active.is-selected,
+.nav-file-title.has-focus {
+  background: var(--gouache-active) !important;
+  color: var(--gouache-text-on-active) !important;
+  font-weight: 500;
+  box-shadow: var(--gouache-shadow-soft), var(--gouache-ring-active);
+}
+
+.nav-file-title.is-active::before,
+.nav-file-title.is-selected::before,
+.nav-file-title.has-focus::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--gouache-eye);
+  box-shadow: 0 0 0 2px rgba(var(--gouache-yolk-rgb), 0.28);
+  flex: 0 0 auto;
+}
+
+.nav-file-tag {
+  background: transparent;
+  color: var(--gouache-text-on-mat-faint);
+  font-size: 10px;
+}
+
+.tree-item-self,
+.tree-item-inner {
+  border-radius: var(--gouache-radius-pill);
+}
+
+/* ---------------------------------------------
+   Editor typography — medium titles, airy cream sheet
+   --------------------------------------------- */
+
+.markdown-preview-view,
+.markdown-source-view.mod-cm6 .cm-scroller {
+  padding-left: 48px;
+  padding-right: 48px;
+}
+
+.markdown-preview-view.is-readable-line-width .markdown-preview-sizer,
+.markdown-source-view.mod-cm6.is-readable-line-width .cm-sizer {
+  max-width: var(--line-width);
+}
+
+.markdown-preview-view h1,
+.markdown-rendered h1,
+.cm-s-obsidian .cm-header,
+.cm-s-obsidian .cm-header-1,
+.inline-title,
+.view-header-title {
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--gouache-text-title);
+}
+
+.inline-title,
+.markdown-preview-view h1,
+.markdown-rendered h1,
+.cm-s-obsidian .cm-header-1 {
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.markdown-preview-view h2,
+.markdown-rendered h2,
+.cm-s-obsidian .cm-header-2 {
+  font-weight: 500;
+  letter-spacing: 0.025em;
+}
+
+.cm-s-obsidian .cm-strong,
+.markdown-preview-view strong,
+.markdown-rendered strong {
+  font-weight: 600;
+  color: var(--gouache-text-title);
+}
+
+.cm-s-obsidian .cm-em,
+.markdown-preview-view em,
+.markdown-rendered em {
+  font-style: italic;
+}
+
+.cm-s-obsidian .cm-link,
+.cm-s-obsidian .cm-hmd-internal-link,
+.cm-s-obsidian .cm-url,
+.markdown-preview-view a,
+.markdown-rendered a,
+.internal-link {
+  color: var(--gouache-shirt);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.theme-dark .cm-s-obsidian .cm-link,
+.theme-dark .cm-s-obsidian .cm-hmd-internal-link,
+.theme-dark .cm-s-obsidian .cm-url,
+.theme-dark .markdown-preview-view a,
+.theme-dark .markdown-rendered a,
+.theme-dark .internal-link {
+  color: var(--gouache-shirt);
+}
+
+.cm-s-obsidian .cm-link:hover,
+.markdown-preview-view a:hover,
+.internal-link:hover {
+  color: var(--gouache-cobalt);
+}
+
+.markdown-preview-view p,
+.markdown-rendered p,
+.cm-s-obsidian .cm-line {
+  letter-spacing: 0.01em;
+}
+
+/* ---------------------------------------------
+   Properties, tags, chips — small paper capsules
+   Color only as a dot
+   --------------------------------------------- */
+
+.metadata-container,
+.metadata-properties {
+  background: transparent !important;
+  border: none !important;
+  padding-top: 8px;
+}
+
+.metadata-property {
+  background: transparent;
+  border: none;
+}
+
+.metadata-property-key {
+  letter-spacing: 0.04em;
+  color: var(--gouache-text-faint);
+  font-weight: 500;
+  font-size: 0.85em;
+}
+
+.metadata-add-button {
+  border-radius: var(--gouache-radius-pill);
+}
+
+.cm-s-obsidian span.cm-hashtag,
+.tag,
+.metadata-property .multi-select-pill,
+.suggestion-container .suggestion-flair {
+  background: var(--gouache-card-wash) !important;
+  color: var(--gouache-text-muted) !important;
+  border: none !important;
+  border-radius: var(--gouache-radius-pill) !important;
+  box-shadow: var(--gouache-shadow-card);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 2px 10px;
+}
+
+.tag:hover,
+.cm-s-obsidian span.cm-hashtag:hover {
+  background: var(--gouache-mat-soft) !important;
+  color: var(--gouache-text-title) !important;
+}
+
+/* ---------------------------------------------
+   Nested paper cards: callouts, quotes, code, tables
+   Thin painted left edge only
+   --------------------------------------------- */
+
+.markdown-rendered .callout,
+.callout {
+  background: var(--gouache-card-wash) !important;
+  border: none !important;
+  border-radius: var(--gouache-radius-card) !important;
+  box-shadow: var(--gouache-shadow-card);
+  padding: 12px 16px 14px 20px;
+  position: relative;
+  overflow: hidden;
+  mix-blend-mode: normal;
+}
+
+.markdown-rendered .callout::before,
+.callout::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 3px;
+  background: rgba(var(--gouache-cobalt-rgb), 0.55);
+}
+
+.theme-dark .markdown-rendered .callout::before,
+.theme-dark .callout::before {
+  background: rgba(var(--gouache-cobalt-rgb), 0.7);
+}
+
+.callout .callout-title {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--gouache-text-title);
+}
+
+.callout[data-callout="info"],
+.callout[data-callout="tip"],
+.callout[data-callout="todo"],
+.callout[data-callout="abstract"],
+.callout[data-callout="success"] {
+  --callout-color: var(--gouache-shirt-rgb);
+  --callout-blend-mode: normal;
+}
+
+.callout[data-callout="info"]::before,
+.callout[data-callout="tip"]::before,
+.callout[data-callout="todo"]::before,
+.callout[data-callout="abstract"]::before,
+.callout[data-callout="success"]::before {
+  background: rgba(var(--gouache-shirt-rgb), 0.75);
+}
+
+.callout[data-callout="warning"],
+.callout[data-callout="caution"],
+.callout[data-callout="attention"] {
+  --callout-color: var(--gouache-blush-rgb);
+  --callout-blend-mode: normal;
+}
+
+.callout[data-callout="warning"]::before,
+.callout[data-callout="caution"]::before,
+.callout[data-callout="attention"]::before {
+  background: rgba(var(--gouache-blush-rgb), 0.85);
+}
+
+.callout[data-callout="quote"],
+.callout[data-callout="cite"] {
+  --callout-color: var(--gouache-olive-rgb);
+  --callout-blend-mode: normal;
+}
+
+.callout[data-callout="quote"]::before,
+.callout[data-callout="cite"]::before {
+  background: rgba(var(--gouache-olive-rgb), 0.8);
+}
+
+.callout[data-callout="failure"],
+.callout[data-callout="danger"],
+.callout[data-callout="bug"],
+.callout[data-callout="error"] {
+  --callout-color: var(--gouache-blush-rgb);
+  --callout-blend-mode: normal;
+}
+
+.callout[data-callout="failure"]::before,
+.callout[data-callout="danger"]::before,
+.callout[data-callout="bug"]::before,
+.callout[data-callout="error"]::before {
+  background: rgba(var(--gouache-blush-rgb), 0.9);
+}
+
+blockquote,
+.markdown-rendered blockquote,
+.markdown-preview-view blockquote,
+.cm-s-obsidian span.cm-quote,
+.HyperMD-quote {
+  background: var(--gouache-olive-soft) !important;
+  border: none !important;
+  border-radius: var(--gouache-radius-card);
+  box-shadow: var(--gouache-shadow-card);
+  padding: 12px 18px 12px 20px;
+  color: var(--gouache-text-muted);
+  font-style: normal;
+  position: relative;
+}
+
+.markdown-rendered blockquote,
+.markdown-preview-view blockquote,
+blockquote {
+  overflow: hidden;
+}
+
+.markdown-rendered blockquote::before,
+.markdown-preview-view blockquote::before,
+blockquote::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  border-radius: 3px;
+  background: rgba(var(--gouache-olive-rgb), 0.75);
+}
+
+code,
+.markdown-rendered code,
+.cm-s-obsidian span.cm-inline-code {
+  background: var(--gouache-card-wash) !important;
+  border-radius: 8px;
+  padding: 0.12em 0.4em;
+  font-family: var(--font-monospace-theme);
+  font-size: 0.92em;
+  color: var(--gouache-text-body);
+}
+
+pre,
+.markdown-rendered pre,
+.cm-s-obsidian div.HyperMD-codeblock-bg,
+.HyperMD-codeblock {
+  background: var(--gouache-card-wash) !important;
+}
+
+.markdown-rendered pre,
+pre {
+  border: none !important;
+  border-radius: var(--gouache-radius-card) !important;
+  box-shadow: var(--gouache-shadow-card);
+  padding: 14px 16px 14px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.markdown-rendered pre::before,
+pre::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  border-radius: 3px;
+  background: rgba(var(--gouache-cobalt-rgb), 0.5);
+}
+
+table,
+.markdown-rendered table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--gouache-radius-card);
+  box-shadow: var(--gouache-shadow-card);
+  overflow: hidden;
+  background: var(--gouache-card-wash);
+}
+
+.markdown-rendered th,
+.markdown-rendered td,
+th, td {
+  border-color: rgba(var(--gouache-cobalt-rgb), 0.1) !important;
+}
+
+hr,
+.markdown-rendered hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(var(--gouache-mat-rgb), 0.55), transparent);
+  margin: 1.8em 0;
+}
+
+/* ---------------------------------------------
+   Toggles, checkboxes, sliders
+   --------------------------------------------- */
+
+input[type="checkbox"],
+.task-list-item-checkbox,
+.markdown-preview-view .task-list-item-checkbox {
+  border-radius: 50% !important;
+  border: none !important;
+  background: var(--gouache-card-wash) !important;
+  box-shadow: var(--gouache-shadow-card);
+  appearance: none;
+  -webkit-appearance: none;
+  width: var(--checkbox-size);
+  height: var(--checkbox-size);
+}
+
+input[type="checkbox"]:checked,
+.task-list-item-checkbox:checked,
+.markdown-preview-view .task-list-item-checkbox:checked {
+  background: var(--gouache-cobalt) !important;
+  box-shadow: var(--gouache-shadow-soft), var(--gouache-ring-active);
+  background-image: none;
+}
+
+.theme-dark input[type="checkbox"]:checked,
+.theme-dark .task-list-item-checkbox:checked,
+.theme-dark .markdown-preview-view .task-list-item-checkbox:checked {
+  background: var(--gouache-yolk) !important;
+}
+
+.checkbox-container {
+  background: var(--gouache-card-wash);
+  box-shadow: var(--gouache-shadow-card);
+  border-radius: var(--gouache-radius-pill);
+}
+
+.checkbox-container.is-enabled {
+  background: var(--gouache-cobalt);
+  box-shadow: var(--gouache-shadow-soft), var(--gouache-ring-active);
+}
+
+.theme-dark .checkbox-container.is-enabled {
+  background: var(--gouache-yolk);
+}
+
+.checkbox-container .checkbox-slider,
+.checkbox-container::after,
+.checkbox-container::before {
+  /* keep native knob; color via token */
+}
+
+.checkbox-container.is-enabled {
+  --toggle-thumb-color: var(--gouache-knob);
+}
+
+input[type="range"] {
+  background: transparent;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: var(--slider-track-height);
+  background: var(--gouache-card-wash);
+  border-radius: var(--gouache-radius-pill);
+  box-shadow: var(--gouache-shadow-card);
+  border: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--gouache-knob);
+  border: none;
+  box-shadow: var(--gouache-shadow-knob);
+}
+
+input[type="range"]::-moz-range-track {
+  height: var(--slider-track-height);
+  background: var(--gouache-card-wash);
+  border-radius: var(--gouache-radius-pill);
+  border: none;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--gouache-knob);
+  border: none;
+  box-shadow: var(--gouache-shadow-knob);
+}
+
+/* ---------------------------------------------
+   Inputs, buttons
+   --------------------------------------------- */
+
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="number"],
+input[type="password"],
+textarea,
+.dropdown,
+select {
+  background: var(--gouache-card-wash) !important;
+  border: none !important;
+  border-radius: var(--gouache-radius-pill) !important;
+  box-shadow: var(--gouache-shadow-card);
+  color: var(--gouache-text-body);
+}
+
+textarea {
+  border-radius: var(--gouache-radius-card) !important;
+}
+
+button,
+.mod-cta,
+.clickable-icon,
+.mod-plain {
+  border-radius: var(--gouache-radius-pill);
+}
+
+button.mod-cta,
+.mod-cta {
+  background: var(--gouache-active) !important;
+  color: var(--gouache-text-on-active) !important;
+  box-shadow: var(--gouache-shadow-soft), var(--gouache-ring-active);
+  border: none !important;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+button:not(.mod-cta):not(.mod-warning) {
+  background: var(--gouache-card) !important;
+  color: var(--gouache-text-body);
+  box-shadow: var(--gouache-shadow-soft);
+  border: none !important;
+}
+
+button.mod-warning {
+  background: var(--gouache-blush-soft) !important;
+  color: #8A4A3A;
+  box-shadow: var(--gouache-shadow-soft);
+  border: none !important;
+}
+
+.theme-dark button.mod-warning {
+  color: var(--gouache-blush);
+}
+
+/* ---------------------------------------------
+   Status bar — a slim slip on the drawing paper
+   --------------------------------------------- */
+
+.status-bar {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--gouache-text-faint);
+  margin: 0 var(--gouache-studio-inset) 8px;
+  padding: 0 8px;
+  height: 26px;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+}
+
+.status-bar-item {
+  background: transparent;
+}
+
+/* ---------------------------------------------
+   Modals, prompts, menus, settings, tooltips
+   --------------------------------------------- */
+
+.modal,
+.modal-container .modal,
+.prompt,
+.suggestion-container,
+.menu,
+.popover,
+.tooltip,
+.vertical-tab-header,
+.workspace-leaf-content[data-type="graph"] {
+  /* keep surfaces as paper, not chrome */
+}
+
+.modal,
+.prompt {
+  background: var(--gouache-sheet) !important;
+  border: none !important;
+  border-radius: var(--gouache-radius-sheet) !important;
+  box-shadow: var(--gouache-shadow-sheet) !important;
+}
+
+.modal-bg {
+  background: var(--background-modifier-cover) !important;
+}
+
+.suggestion-container,
+.menu,
+.popover {
+  background: var(--gouache-sheet) !important;
+  border: none !important;
+  border-radius: var(--gouache-radius-card) !important;
+  box-shadow: var(--gouache-shadow-sheet) !important;
+}
+
+.suggestion-item.is-selected,
+.menu-item:hover,
+.menu-item.selected {
+  background: var(--gouache-card-wash) !important;
+  border-radius: 10px;
+}
+
+.tooltip {
+  background: var(--gouache-hair-dark) !important;
+  color: var(--gouache-sheet) !important;
+  border: none !important;
+  border-radius: 10px !important;
+  box-shadow: var(--gouache-shadow-soft);
+  letter-spacing: 0.02em;
+}
+
+.vertical-tab-header {
+  background: var(--gouache-mat) !important;
+  border: none !important;
+}
+
+.vertical-tab-header-group-title {
+  color: var(--gouache-text-on-mat-faint) !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+  font-size: 11px;
+}
+
+.vertical-tab-nav-item {
+  color: var(--gouache-text-on-mat);
+  border-radius: var(--gouache-radius-pill) !important;
+  border: none !important;
+}
+
+.vertical-tab-nav-item.is-active,
+.vertical-tab-nav-item:hover {
+  background: var(--gouache-active) !important;
+  color: var(--gouache-text-on-active) !important;
+}
+
+.vertical-tab-content,
+.vertical-tab-content-container {
+  background: var(--gouache-sheet) !important;
+}
+
+.setting-item {
+  border-color: rgba(var(--gouache-mat-rgb), 0.25) !important;
+}
+
+/* ---------------------------------------------
+   Graph — cobalt nodes, olive / yolk punctuation
+   --------------------------------------------- */
+
+.graph-view.color-fill,
+.theme-dark .graph-view.color-fill {
+  /* filled by Obsidian from accent tokens */
+}
+
+.workspace-leaf-content[data-type="graph"] .view-content {
+  background: transparent !important;
+}
+
+body {
+  --graph-line: rgba(var(--gouache-mat-rgb), 0.55);
+  --graph-node: var(--gouache-cobalt);
+  --graph-node-focused: var(--gouache-yolk-deep);
+  --graph-node-tag: var(--gouache-olive);
+  --graph-node-attachment: var(--gouache-hair-mid);
+  --graph-node-unresolved: var(--gouache-mat-deep);
+  --graph-text: var(--gouache-text-muted);
+}
+
+.empty-state-title {
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--gouache-text-title);
+}
+
+.empty-state-action-button {
+  border-radius: var(--gouache-radius-pill);
+}
+
+/* ---------------------------------------------
+   Hover blush — rare, never a loud pink UI
+   --------------------------------------------- */
+
+.workspace-tab-header:hover:not(.is-active) {
+  background: var(--gouache-card) !important;
+}
+
+/* ---------------------------------------------
+   Narrow / mobile — keep the mat, shrink gutters
+   --------------------------------------------- */
+
+.is-mobile .horizontal-main-container,
+.is-phone .horizontal-main-container {
+  margin: 6px;
+}
+
+.is-mobile .mod-left-split > .workspace-tabs,
+.is-phone .mod-left-split > .workspace-tabs,
+.is-mobile .workspace .mod-root .workspace-tab-container,
+.is-phone .workspace .mod-root .workspace-tab-container {
+  border-radius: 22px;
+}
+
+.is-mobile .markdown-preview-view,
+.is-mobile .markdown-source-view.mod-cm6 .cm-scroller {
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* ---------------------------------------------
+   Reduced motion
+   --------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/*
+MIT License
+
+Copyright (c) 2026 NANA
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+The MIT License above covers the theme CSS and supporting theme code only.
+Any bundled character illustration remains NANA's original IP and is not
+licensed under MIT. See README.md.
+*/

@@ -1,0 +1,1523 @@
+/* Soft Clay 1.0.1 — an Obsidian community theme by NANA
+   Inspired by a neumorphic UI board provided by the author.
+   Built from official Obsidian CSS variables; not a fork.
+   MIT License.
+*/
+
+/* ---------------------------------------------
+   Shared metrics
+   --------------------------------------------- */
+
+body {
+  --sc-radius-shell: 40px;
+  --sc-radius-slab: 28px;
+  --sc-radius-card: 22px;
+  --sc-radius-well: 26px;
+  --sc-radius-pill: 999px;
+  --sc-studio-inset: 16px;
+  --sc-gutter: 12px;
+
+  --font-interface-theme: "Figtree", "Manrope", "PingFang SC", "Hiragino Sans GB", "Hiragino Sans", "STHeiti", "Heiti SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", sans-serif;
+  --font-text-theme: "Figtree", "Manrope", "PingFang SC", "Hiragino Sans GB", "Hiragino Sans", "STHeiti", "Heiti SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", sans-serif;
+  --font-monospace-theme: "DM Mono", "Noto Sans Mono CJK SC", "Noto Sans Mono", ui-monospace, monospace;
+  --font-text-size: 16px;
+  --line-height: 1.7;
+  --line-width: 42rem;
+
+  --radius-s: 10px;
+  --radius-m: 14px;
+  --radius-l: 20px;
+  --radius-xl: 28px;
+
+  --tab-radius-active: var(--sc-radius-pill);
+  --tab-font-weight: 500;
+  --tab-font-size: 13px;
+  --header-height: 46px;
+
+  --checkbox-radius: var(--sc-radius-pill);
+  --checkbox-size: 18px;
+  --toggle-radius: var(--sc-radius-pill);
+
+  --prompt-border-width: 0;
+  --modal-radius: 28px;
+  --modal-border-width: 0;
+
+  --input-radius: var(--sc-radius-pill);
+  --input-border-width: 0;
+  --button-radius: var(--sc-radius-pill);
+
+  --h1-size: 1.68em;
+  --h2-size: 1.32em;
+  --h3-size: 1.16em;
+  --h4-size: 1.06em;
+  --h5-size: 1em;
+  --h6-size: 0.94em;
+  --h1-weight: 500;
+  --h2-weight: 500;
+  --h3-weight: 500;
+  --h4-weight: 500;
+  --h5-weight: 500;
+  --h6-weight: 500;
+  --h1-line-height: 1.35;
+  --h2-line-height: 1.4;
+  --h3-line-height: 1.45;
+
+  --bold-weight: 600;
+  --normal-weight: 400;
+
+  --p-spacing: 1.15em;
+  --heading-spacing: 1.65em;
+
+  --icon-color: var(--sc-text-muted);
+  --icon-color-hover: var(--sc-text-title);
+  --icon-color-active: var(--sc-sage-deep);
+  --icon-color-focused: var(--sc-sage-deep);
+
+  --divider-color: transparent;
+  --hr-color: transparent;
+  --hr-thickness: 0;
+
+  --caret-color: var(--sc-sage-deep);
+  --cursor-line-background: var(--sc-cursor-line);
+
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: var(--sc-scroll-thumb);
+  --scrollbar-active-thumb-bg: var(--sc-sage);
+
+  --embed-border-start: 0;
+  --blockquote-border-thickness: 0;
+  --blockquote-background-color: transparent;
+
+  --swatch-shadow: none;
+}
+
+/* ---------------------------------------------
+   Light — mid-gray studio, soft-white clay, dual shadows
+   --------------------------------------------- */
+
+.theme-light {
+  --sc-studio: #D8D8D8;
+  --sc-shell: #E4E4E4;
+  --sc-raised: #E8E8E8;
+  --sc-well: #DCDCDC;
+  --sc-well-deep: #D6D6D6;
+  --sc-knob: #F3F3F3;
+
+  --sc-sage: #728E68;
+  --sc-sage-hover: #657D5C;
+  --sc-sage-deep: #5A734F;
+  --sc-sage-soft: #D5DDD1;
+  --sc-sage-rgb: 114, 142, 104;
+
+  --sc-apricot: #D69E3D;
+  --sc-terracotta: #C67A4C;
+  --sc-blush: #C6AAA6;
+  --sc-blush-deep: #A88884;
+  --sc-cream: #E8E0D6;
+  --sc-apricot-rgb: 214, 158, 61;
+  --sc-blush-rgb: 198, 170, 166;
+
+  --sc-text-title: #313131;
+  --sc-text-body: #4A4A4A;
+  --sc-text-muted: #6E6E6E;
+  --sc-text-faint: #8A8A8A;
+  --sc-text-on-sage: #F7F8F6;
+
+  --sc-scroll-thumb: rgba(114, 142, 104, 0.32);
+  --sc-cursor-line: rgba(114, 142, 104, 0.07);
+
+  --sc-shadow-shell:
+    14px 18px 36px rgba(150, 150, 150, 0.38),
+    6px 8px 14px rgba(160, 160, 160, 0.22),
+    -10px -12px 28px rgba(255, 255, 255, 0.78),
+    -4px -4px 8px rgba(255, 255, 255, 0.55);
+  --sc-shadow-raised:
+    6px 6px 14px rgba(163, 163, 163, 0.42),
+    -6px -6px 14px rgba(255, 255, 255, 0.88);
+  --sc-shadow-raised-sm:
+    4px 4px 8px rgba(163, 163, 163, 0.38),
+    -4px -4px 8px rgba(255, 255, 255, 0.9);
+  --sc-shadow-knob:
+    3px 3px 6px rgba(150, 150, 150, 0.4),
+    -2px -2px 5px rgba(255, 255, 255, 0.95);
+  --sc-shadow-inset:
+    inset 5px 5px 12px rgba(160, 160, 160, 0.38),
+    inset -5px -5px 12px rgba(255, 255, 255, 0.8);
+  --sc-shadow-inset-deep:
+    inset 7px 7px 16px rgba(150, 150, 150, 0.4),
+    inset -6px -6px 14px rgba(255, 255, 255, 0.82);
+  --sc-shadow-inset-sm:
+    inset 3px 3px 7px rgba(160, 160, 160, 0.35),
+    inset -3px -3px 7px rgba(255, 255, 255, 0.8);
+
+  --accent-h: 104;
+  --accent-s: 15%;
+  --accent-l: 48%;
+  --color-accent: var(--sc-sage);
+  --color-accent-1: var(--sc-sage-hover);
+  --color-accent-2: var(--sc-sage-deep);
+  --interactive-accent: var(--sc-sage);
+  --interactive-accent-hover: var(--sc-sage-hover);
+  --interactive-accent-rgb: var(--sc-sage-rgb);
+  --text-on-accent: var(--sc-text-on-sage);
+  --text-on-accent-inverted: var(--sc-text-title);
+
+  --background-primary: transparent;
+  --background-primary-alt: var(--sc-well);
+  --background-secondary: transparent;
+  --background-secondary-alt: var(--sc-raised);
+  --background-modifier-hover: rgba(114, 142, 104, 0.08);
+  --background-modifier-active-hover: rgba(114, 142, 104, 0.14);
+  --background-modifier-border: transparent;
+  --background-modifier-border-hover: transparent;
+  --background-modifier-border-focus: transparent;
+  --background-modifier-error: var(--sc-blush-deep);
+  --background-modifier-success: var(--sc-sage);
+  --background-modifier-message: var(--sc-raised);
+  --background-modifier-form-field: var(--sc-well);
+  --background-modifier-cover: rgba(216, 216, 216, 0.55);
+
+  --text-normal: var(--sc-text-body);
+  --text-muted: var(--sc-text-muted);
+  --text-faint: var(--sc-text-faint);
+  --text-accent: var(--sc-sage-deep);
+  --text-accent-hover: #4A6242;
+  --text-error: #A56A62;
+  --text-success: var(--sc-sage-deep);
+  --text-selection: rgba(114, 142, 104, 0.22);
+  --text-highlight-bg: rgba(214, 158, 61, 0.28);
+  --italic-color: var(--sc-text-body);
+  --bold-color: var(--sc-text-title);
+
+  --titlebar-background: var(--sc-studio);
+  --titlebar-background-focused: var(--sc-studio);
+  --titlebar-text-color-focused: var(--sc-text-title);
+  --titlebar-text-color: var(--sc-text-muted);
+
+  --ribbon-background: transparent;
+  --ribbon-background-collapsed: transparent;
+  --tab-container-background: transparent;
+  --tab-background: var(--sc-well);
+  --tab-background-active: var(--sc-raised);
+  --tab-text-color: var(--sc-text-muted);
+  --tab-text-color-active: var(--sc-text-title);
+  --tab-text-color-focused: var(--sc-text-title);
+  --tab-outline-color: transparent;
+  --tab-divider-color: transparent;
+  --tab-radius: var(--sc-radius-pill);
+
+  --nav-item-background-hover: transparent;
+  --nav-item-background-active: var(--sc-raised);
+  --nav-item-background-selected: var(--sc-raised);
+  --nav-item-color: var(--sc-text-body);
+  --nav-item-color-hover: var(--sc-text-title);
+  --nav-item-color-active: var(--sc-text-title);
+  --nav-item-color-selected: var(--sc-text-title);
+  --nav-item-color-highlighted: var(--sc-sage-deep);
+  --nav-indentation-guide-color: rgba(150, 150, 150, 0.28);
+  --nav-collapse-icon-color: var(--sc-text-faint);
+  --nav-heading-color: var(--sc-text-faint);
+  --nav-heading-weight: 500;
+
+  --interactive-normal: var(--sc-raised);
+  --interactive-hover: var(--sc-knob);
+  --interactive-success: var(--sc-sage);
+
+  --code-background: var(--sc-well);
+  --code-normal: var(--sc-text-body);
+  --code-comment: var(--sc-text-faint);
+  --code-function: #4A6A72;
+  --code-keyword: #5A5A72;
+  --code-property: var(--sc-sage-deep);
+  --code-punctuation: var(--sc-text-muted);
+  --code-string: #8A6A32;
+  --code-tag: var(--sc-sage-deep);
+  --code-value: var(--sc-terracotta);
+
+  --table-header-background: var(--sc-well);
+  --table-header-background-hover: var(--sc-well-deep);
+  --table-row-even-background: transparent;
+  --table-row-odd-background: transparent;
+  --table-row-background-hover: rgba(114, 142, 104, 0.08);
+  --table-border-color: rgba(160, 160, 160, 0.28);
+
+  --checklist-done-color: var(--sc-text-muted);
+  --checkbox-color: var(--sc-sage);
+  --checkbox-color-hover: var(--sc-sage-hover);
+  --checkbox-border-color: transparent;
+  --checkbox-border-color-hover: transparent;
+  --checkbox-marker-color: var(--sc-text-on-sage);
+
+  --slider-track-background: var(--sc-well);
+  --slider-thumb-border-width: 0;
+  --slider-thumb-height: 18px;
+  --slider-thumb-width: 18px;
+  --slider-track-height: 8px;
+
+  --background-modifier-form-field-hover: var(--sc-well-deep);
+}
+
+/* ---------------------------------------------
+   Dark — darker gray studio, dark-clay slabs, same dots
+   --------------------------------------------- */
+
+.theme-dark {
+  --sc-studio: #2A2A2C;
+  --sc-shell: #333336;
+  --sc-raised: #3A3A3E;
+  --sc-well: #2E2E31;
+  --sc-well-deep: #29292C;
+  --sc-knob: #E8E8EA;
+
+  --sc-sage: #8AA57F;
+  --sc-sage-hover: #9BB590;
+  --sc-sage-deep: #B3C8AA;
+  --sc-sage-soft: #3D4A3A;
+  --sc-sage-rgb: 138, 165, 127;
+
+  --sc-apricot: #D4A85A;
+  --sc-terracotta: #D0926A;
+  --sc-blush: #C9B0AC;
+  --sc-blush-deep: #D4BEBA;
+  --sc-cream: #3F3B36;
+  --sc-apricot-rgb: 212, 168, 90;
+  --sc-blush-rgb: 201, 176, 172;
+
+  --sc-text-title: #E8E8E8;
+  --sc-text-body: #C4C4C6;
+  --sc-text-muted: #9A9A9C;
+  --sc-text-faint: #7A7A7C;
+  --sc-text-on-sage: #1C1E1B;
+
+  --sc-scroll-thumb: rgba(138, 165, 127, 0.36);
+  --sc-cursor-line: rgba(138, 165, 127, 0.08);
+
+  --sc-shadow-shell:
+    14px 18px 36px rgba(0, 0, 0, 0.55),
+    6px 8px 14px rgba(0, 0, 0, 0.4),
+    -8px -10px 22px rgba(255, 255, 255, 0.05),
+    -3px -3px 8px rgba(255, 255, 255, 0.03);
+  --sc-shadow-raised:
+    6px 6px 14px rgba(0, 0, 0, 0.5),
+    -5px -5px 12px rgba(255, 255, 255, 0.055);
+  --sc-shadow-raised-sm:
+    4px 4px 8px rgba(0, 0, 0, 0.48),
+    -3px -3px 7px rgba(255, 255, 255, 0.06);
+  --sc-shadow-knob:
+    3px 3px 7px rgba(0, 0, 0, 0.55),
+    -2px -2px 5px rgba(255, 255, 255, 0.55);
+  --sc-shadow-inset:
+    inset 5px 5px 12px rgba(0, 0, 0, 0.5),
+    inset -4px -4px 10px rgba(255, 255, 255, 0.04);
+  --sc-shadow-inset-deep:
+    inset 7px 7px 16px rgba(0, 0, 0, 0.55),
+    inset -5px -5px 12px rgba(255, 255, 255, 0.035);
+  --sc-shadow-inset-sm:
+    inset 3px 3px 7px rgba(0, 0, 0, 0.48),
+    inset -3px -3px 6px rgba(255, 255, 255, 0.04);
+
+  --accent-h: 104;
+  --accent-s: 17%;
+  --accent-l: 57%;
+  --color-accent: var(--sc-sage);
+  --color-accent-1: var(--sc-sage-hover);
+  --color-accent-2: var(--sc-sage-deep);
+  --interactive-accent: var(--sc-sage);
+  --interactive-accent-hover: var(--sc-sage-hover);
+  --interactive-accent-rgb: var(--sc-sage-rgb);
+  --text-on-accent: var(--sc-text-on-sage);
+  --text-on-accent-inverted: var(--sc-text-title);
+
+  --background-primary: transparent;
+  --background-primary-alt: var(--sc-well);
+  --background-secondary: transparent;
+  --background-secondary-alt: var(--sc-raised);
+  --background-modifier-hover: rgba(138, 165, 127, 0.1);
+  --background-modifier-active-hover: rgba(138, 165, 127, 0.16);
+  --background-modifier-border: transparent;
+  --background-modifier-border-hover: transparent;
+  --background-modifier-border-focus: transparent;
+  --background-modifier-error: var(--sc-blush);
+  --background-modifier-success: var(--sc-sage);
+  --background-modifier-message: var(--sc-raised);
+  --background-modifier-form-field: var(--sc-well);
+  --background-modifier-cover: rgba(22, 22, 24, 0.55);
+
+  --text-normal: var(--sc-text-body);
+  --text-muted: var(--sc-text-muted);
+  --text-faint: var(--sc-text-faint);
+  --text-accent: var(--sc-sage);
+  --text-accent-hover: var(--sc-sage-hover);
+  --text-error: #D4A8A2;
+  --text-success: var(--sc-sage);
+  --text-selection: rgba(138, 165, 127, 0.26);
+  --text-highlight-bg: rgba(212, 168, 90, 0.28);
+  --italic-color: var(--sc-text-body);
+  --bold-color: var(--sc-text-title);
+
+  --titlebar-background: var(--sc-studio);
+  --titlebar-background-focused: var(--sc-studio);
+  --titlebar-text-color-focused: var(--sc-text-title);
+  --titlebar-text-color: var(--sc-text-muted);
+
+  --ribbon-background: transparent;
+  --ribbon-background-collapsed: transparent;
+  --tab-container-background: transparent;
+  --tab-background: var(--sc-well);
+  --tab-background-active: var(--sc-raised);
+  --tab-text-color: var(--sc-text-muted);
+  --tab-text-color-active: var(--sc-text-title);
+  --tab-text-color-focused: var(--sc-text-title);
+  --tab-outline-color: transparent;
+  --tab-divider-color: transparent;
+  --tab-radius: var(--sc-radius-pill);
+
+  --nav-item-background-hover: transparent;
+  --nav-item-background-active: var(--sc-raised);
+  --nav-item-background-selected: var(--sc-raised);
+  --nav-item-color: var(--sc-text-body);
+  --nav-item-color-hover: var(--sc-text-title);
+  --nav-item-color-active: var(--sc-text-title);
+  --nav-item-color-selected: var(--sc-text-title);
+  --nav-item-color-highlighted: var(--sc-sage);
+  --nav-indentation-guide-color: rgba(0, 0, 0, 0.28);
+  --nav-collapse-icon-color: var(--sc-text-faint);
+  --nav-heading-color: var(--sc-text-faint);
+  --nav-heading-weight: 500;
+
+  --interactive-normal: var(--sc-raised);
+  --interactive-hover: var(--sc-raised);
+  --interactive-success: var(--sc-sage);
+
+  --code-background: var(--sc-well);
+  --code-normal: var(--sc-text-body);
+  --code-comment: var(--sc-text-faint);
+  --code-function: #8AA8B0;
+  --code-keyword: #A0A0B8;
+  --code-property: var(--sc-sage);
+  --code-punctuation: var(--sc-text-muted);
+  --code-string: #D4B86A;
+  --code-tag: var(--sc-sage);
+  --code-value: var(--sc-terracotta);
+
+  --table-header-background: var(--sc-well);
+  --table-header-background-hover: var(--sc-well-deep);
+  --table-row-even-background: transparent;
+  --table-row-odd-background: transparent;
+  --table-row-background-hover: rgba(138, 165, 127, 0.1);
+  --table-border-color: rgba(255, 255, 255, 0.06);
+
+  --checklist-done-color: var(--sc-text-muted);
+  --checkbox-color: var(--sc-sage);
+  --checkbox-color-hover: var(--sc-sage-hover);
+  --checkbox-border-color: transparent;
+  --checkbox-border-color-hover: transparent;
+  --checkbox-marker-color: var(--sc-text-on-sage);
+
+  --slider-track-background: var(--sc-well);
+  --slider-thumb-border-width: 0;
+  --slider-thumb-height: 18px;
+  --slider-thumb-width: 18px;
+  --slider-track-height: 8px;
+
+  --background-modifier-form-field-hover: var(--sc-well-deep);
+}
+
+/* ---------------------------------------------
+   Studio canvas — flat mid gray, no glass wash
+   --------------------------------------------- */
+
+body {
+  background-color: var(--sc-studio) !important;
+  font-family: var(--font-interface-theme);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "kern" on, "liga" on, "calt" on;
+  letter-spacing: 0.01em;
+}
+
+body,
+.app-container,
+.horizontal-main-container,
+.workspace,
+.workspace-split,
+.workspace-split.mod-horizontal,
+.workspace-split.mod-vertical,
+.workspace-tabs,
+.workspace-tab-container {
+  background-color: transparent;
+}
+
+.app-container {
+  background-color: var(--sc-studio) !important;
+  position: relative;
+}
+
+/* The soft-white device shell, inset from the window edge */
+.horizontal-main-container {
+  position: relative;
+  margin: 14px 16px 8px;
+  padding: 14px 12px 12px;
+  border-radius: var(--sc-radius-shell);
+  background: var(--sc-shell);
+  box-shadow: var(--sc-shadow-shell);
+  overflow: visible;
+  z-index: 0;
+}
+
+.titlebar,
+.titlebar-inner,
+.titlebar-button-container,
+.workspace-drawer-header {
+  background: var(--sc-studio) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* ---------------------------------------------
+   Ribbon — circular raised clay buttons
+   --------------------------------------------- */
+
+.workspace-ribbon.mod-left {
+  background: transparent !important;
+  border-right: none !important;
+  margin: 4px 4px 8px 4px;
+  padding: 8px 4px 10px;
+  width: auto;
+  flex: 0 0 auto;
+  overflow: visible;
+}
+
+.workspace-ribbon.mod-left.is-collapsed {
+  margin-left: 2px;
+}
+
+.workspace-ribbon .sidebar-toggle-button,
+.workspace-ribbon .sidebar-toggle-button.mod-left {
+  background: transparent !important;
+}
+
+.workspace-ribbon .clickable-icon,
+.side-dock-settings .clickable-icon,
+.side-dock-actions .clickable-icon {
+  border-radius: 50%;
+  color: var(--sc-text-muted);
+  background: var(--sc-raised);
+  box-shadow: var(--sc-shadow-raised-sm);
+  margin: 4px 0;
+  width: 34px;
+  height: 34px;
+}
+
+.workspace-ribbon .clickable-icon:hover,
+.side-dock-settings .clickable-icon:hover {
+  color: var(--sc-text-title);
+  background: var(--sc-raised);
+  box-shadow: var(--sc-shadow-raised);
+}
+
+.workspace-ribbon .clickable-icon.is-active {
+  background: var(--sc-raised);
+  color: var(--sc-sage-deep);
+  box-shadow: var(--sc-shadow-raised);
+}
+
+.workspace-ribbon-collapse-btn {
+  color: var(--sc-text-faint);
+  border-radius: 50%;
+}
+
+/* ---------------------------------------------
+   Sidebar & editor — nested slabs inside the shell
+   --------------------------------------------- */
+
+.workspace-split.mod-horizontal.mod-left-split {
+  padding: 4px 6px 6px 4px;
+  background: transparent !important;
+  min-width: 0;
+}
+
+.workspace-split.mod-horizontal.mod-right-split {
+  padding: 4px 6px 6px 6px;
+  background: transparent !important;
+  min-width: 0;
+}
+
+.workspace-split.mod-vertical.mod-root {
+  padding: 4px 6px 6px 6px;
+  background: transparent !important;
+}
+
+.workspace .mod-root .workspace-split.mod-vertical,
+.workspace .mod-root .workspace-split.mod-horizontal {
+  padding: 0;
+  background: transparent !important;
+}
+
+.workspace .mod-root .workspace-split.mod-horizontal > .workspace-tabs,
+.workspace .mod-root .workspace-split.mod-vertical > .workspace-tabs {
+  margin: 0 5px;
+}
+
+/* Left / right sidebars sit as softly inset wells */
+.mod-left-split > .workspace-tabs,
+.mod-right-split > .workspace-tabs {
+  border-radius: var(--sc-radius-slab);
+  background: var(--sc-well) !important;
+  box-shadow: var(--sc-shadow-inset);
+  overflow: hidden;
+  height: 100%;
+}
+
+/* Root column: tabs rest on the shell; the leaf is the writing well */
+.workspace .mod-root .workspace-tabs {
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none;
+  margin: 0;
+  overflow: visible;
+}
+
+.workspace-tab-container,
+.workspace-leaf,
+.workspace-leaf-content,
+.view-content,
+.markdown-source-view,
+.markdown-source-view.mod-cm6 .cm-editor,
+.markdown-source-view.mod-cm6 .cm-scroller,
+.markdown-preview-view,
+.markdown-reading-view,
+.nav-files-container,
+.nav-header,
+.search-result-container,
+.outline,
+.tag-container,
+.view-header {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none;
+}
+
+/* The open note is a recessed nest in the clay (see .workspace-tab-container below). */
+
+.workspace .mod-root .workspace-tab-container {
+  margin: 4px 4px 2px;
+  border-radius: var(--sc-radius-well);
+  background: var(--sc-well) !important;
+  box-shadow: var(--sc-shadow-inset-deep);
+  overflow: hidden;
+}
+
+.view-header {
+  border-bottom: none !important;
+  padding-left: 10px;
+  height: 40px;
+}
+
+.view-header-title {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--sc-text-title);
+  font-size: 13px;
+}
+
+.view-action {
+  border-radius: 50%;
+}
+
+/* ---------------------------------------------
+   Split gutters — still draggable; sage only on hover
+   --------------------------------------------- */
+
+.workspace-leaf-resize-handle,
+.workspace-split.mod-horizontal > .workspace-leaf-resize-handle,
+.workspace-split.mod-vertical > .workspace-leaf-resize-handle {
+  background: transparent;
+}
+
+.workspace-leaf-resize-handle:hover,
+.workspace-split.mod-horizontal > .workspace-leaf-resize-handle:hover,
+.workspace-split.mod-vertical > .workspace-leaf-resize-handle:hover {
+  background: rgba(var(--sc-sage-rgb), 0.35);
+  box-shadow: 0 0 0 1px rgba(var(--sc-sage-rgb), 0.18);
+}
+
+/* ---------------------------------------------
+   Tabs — separate soft capsules, not a connected bar
+   --------------------------------------------- */
+
+.workspace-tab-header-container {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 10px 12px 8px;
+  height: auto;
+  min-height: 52px;
+}
+
+.workspace-tab-header-container-inner {
+  gap: 8px;
+  padding: 2px 2px;
+  margin: 0 !important;
+}
+
+.workspace-tab-header-container::after,
+.workspace-tab-header-container::before {
+  display: none !important;
+}
+
+.workspace-tab-header {
+  border-radius: var(--sc-radius-pill) !important;
+  background: var(--sc-well) !important;
+  border: none !important;
+  box-shadow: var(--sc-shadow-inset-sm);
+  height: 32px !important;
+  min-width: 72px;
+  padding: 0 14px !important;
+  margin: 0 !important;
+  align-items: center;
+}
+
+.workspace-tab-header::before,
+.workspace-tab-header::after,
+.workspace-tab-header.is-active::before,
+.workspace-tab-header.is-active::after {
+  display: none !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+.workspace-tab-header-inner {
+  padding: 0 2px !important;
+  gap: 7px;
+}
+
+.workspace-tab-header-inner-title {
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  font-size: 13px;
+  color: var(--sc-text-muted);
+}
+
+/* Active tab is extruded clay, with a tiny sage punctuation dot */
+.workspace-tab-header.is-active {
+  background: var(--sc-raised) !important;
+  box-shadow: var(--sc-shadow-raised-sm);
+}
+
+.workspace-tab-header.is-active .workspace-tab-header-inner-title,
+.workspace-tab-header.is-active .workspace-tab-header-inner-icon {
+  color: var(--sc-text-title) !important;
+  --icon-color: var(--sc-text-title);
+}
+
+.workspace-tab-header.is-active .workspace-tab-header-inner-title::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sc-sage);
+  margin-right: 8px;
+  vertical-align: middle;
+  box-shadow: 0 0 0 3px rgba(var(--sc-sage-rgb), 0.2);
+}
+
+.workspace-tab-header:not(.is-active):hover {
+  background: var(--sc-well) !important;
+  box-shadow: var(--sc-shadow-inset-sm), 0 0 0 0 transparent;
+  color: var(--sc-text-body);
+}
+
+.workspace-tab-header-inner-close-button {
+  border-radius: 50%;
+}
+
+.workspace-tab-header-new-tab,
+.workspace-tab-header-tab-list {
+  border-radius: 50% !important;
+  background: var(--sc-raised) !important;
+  border: none !important;
+  box-shadow: var(--sc-shadow-raised-sm);
+  margin-left: 4px;
+  width: 28px;
+  height: 28px;
+}
+
+/* ---------------------------------------------
+   File list — quiet folders, sage-dot pill for the open file
+   --------------------------------------------- */
+
+.nav-header {
+  padding: 8px 12px 4px;
+}
+
+.nav-buttons-container .clickable-icon {
+  border-radius: 50%;
+  background: var(--sc-raised);
+  box-shadow: var(--sc-shadow-raised-sm);
+  color: var(--sc-text-muted);
+}
+
+.nav-buttons-container .clickable-icon.is-active {
+  color: var(--sc-sage-deep);
+}
+
+.nav-folder-title,
+.nav-file-title,
+.tree-item-self {
+  border-radius: var(--sc-radius-pill);
+  margin: 2px 10px;
+  padding-left: 12px;
+  border: none;
+}
+
+.nav-folder-title {
+  color: var(--sc-text-faint);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  font-size: 11.5px;
+  text-transform: none;
+}
+
+.nav-folder-title .nav-folder-title-content {
+  color: var(--sc-text-faint);
+}
+
+.nav-file-title,
+.tree-item-self {
+  color: var(--sc-text-body);
+  font-weight: 400;
+}
+
+.nav-file-title:hover,
+.nav-folder-title:hover,
+.tree-item-self:hover {
+  background: transparent;
+  box-shadow: var(--sc-shadow-inset-sm);
+}
+
+.nav-file-title.is-active,
+.nav-file-title.is-selected,
+.tree-item-self.is-active,
+.tree-item-self.is-selected,
+.nav-file-title.has-focus {
+  background: var(--sc-raised) !important;
+  color: var(--sc-text-title) !important;
+  font-weight: 500;
+  box-shadow: var(--sc-shadow-raised-sm);
+}
+
+.nav-file-title.is-active::before,
+.nav-file-title.is-selected::before,
+.tree-item-self.is-active::before,
+.nav-file-title.has-focus::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sc-sage);
+  flex: 0 0 auto;
+  margin-right: 8px;
+  box-shadow: 0 0 0 3px rgba(var(--sc-sage-rgb), 0.2);
+}
+
+.nav-file-tag {
+  background: var(--sc-raised);
+  border-radius: var(--sc-radius-pill);
+  color: var(--sc-text-faint);
+  font-size: 10px;
+  box-shadow: var(--sc-shadow-raised-sm);
+}
+
+.nav-folder.mod-root > .nav-folder-title {
+  display: none;
+}
+
+/* Search field in the file nav / global search is clearly inset */
+.nav-header .search-input-container input,
+.search-input-container input,
+.workspace .search-input-container input,
+input[type="search"],
+.prompt-input,
+.modal input[type="text"],
+.modal input[type="search"],
+.metadata-input-longtext,
+input.metadata-input-text,
+.dropdown {
+  background: var(--sc-well) !important;
+  border: none !important;
+  border-radius: var(--sc-radius-pill) !important;
+  box-shadow: var(--sc-shadow-inset-sm) !important;
+  color: var(--sc-text-body);
+}
+
+.dropdown {
+  background: var(--sc-well) !important;
+}
+
+/* ---------------------------------------------
+   Status bar — slim extruded clay at the foot of the shell
+   --------------------------------------------- */
+
+.status-bar {
+  position: relative;
+  margin: 0 16px 12px;
+  padding: 2px 14px;
+  border: none !important;
+  border-radius: 16px;
+  background: var(--sc-shell);
+  box-shadow: var(--sc-shadow-raised-sm);
+  color: var(--sc-text-faint);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  z-index: 1;
+}
+
+.status-bar-item {
+  color: var(--sc-text-faint);
+}
+
+/* ---------------------------------------------
+   Typography
+   --------------------------------------------- */
+
+.markdown-source-view.mod-cm6 .cm-scroller,
+.markdown-preview-view,
+.markdown-rendered {
+  font-family: var(--font-text-theme);
+  color: var(--sc-text-body);
+  line-height: var(--line-height);
+  letter-spacing: 0.01em;
+}
+
+.markdown-preview-view,
+.markdown-source-view.mod-cm6 .cm-content {
+  padding-left: 44px;
+  padding-right: 44px;
+  padding-top: 16px;
+}
+
+.cm-s-obsidian .cm-header,
+.markdown-rendered h1,
+.markdown-rendered h2,
+.markdown-rendered h3,
+.markdown-rendered h4,
+.markdown-rendered h5,
+.markdown-rendered h6,
+.HyperMD-header {
+  font-weight: 500;
+  color: var(--sc-text-title);
+  letter-spacing: 0.03em;
+  font-family: var(--font-text-theme);
+}
+
+.cm-s-obsidian .cm-header-1,
+.markdown-rendered h1,
+.HyperMD-header-1 {
+  letter-spacing: 0.045em;
+  font-weight: 500;
+}
+
+.cm-s-obsidian .cm-header-2,
+.markdown-rendered h2 {
+  letter-spacing: 0.03em;
+}
+
+.cm-s-obsidian .cm-strong,
+.markdown-rendered strong {
+  font-weight: 600;
+  color: var(--sc-text-title);
+}
+
+.cm-s-obsidian .cm-em,
+.markdown-rendered em {
+  color: var(--sc-text-body);
+}
+
+.cm-s-obsidian .cm-link,
+.cm-s-obsidian .cm-hmd-internal-link,
+.cm-s-obsidian .cm-url,
+.markdown-rendered a,
+.markdown-rendered a.internal-link,
+.markdown-rendered a.external-link {
+  color: var(--sc-sage-deep);
+  text-decoration: none;
+  background-image: linear-gradient(var(--sc-sage), var(--sc-sage));
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  text-underline-offset: 3px;
+}
+
+.markdown-rendered a:hover,
+.cm-s-obsidian .cm-link:hover,
+.markdown-rendered a.internal-link:hover {
+  color: var(--text-accent-hover);
+}
+
+.markdown-rendered a.internal-link.is-unresolved {
+  color: var(--sc-text-muted);
+  background-image: linear-gradient(rgba(138, 138, 138, 0.45), rgba(138, 138, 138, 0.45));
+  opacity: 0.85;
+}
+
+/* ---------------------------------------------
+   Tags, chips, properties — small extruded capsules
+   --------------------------------------------- */
+
+.cm-s-obsidian span.cm-hashtag,
+a.tag,
+.tag,
+.metadata-property .multi-select-pill,
+.multi-select-pill,
+.suggestion-container .suggestion-flair {
+  display: inline-flex;
+  align-items: center;
+  background: var(--sc-raised) !important;
+  color: var(--sc-text-muted) !important;
+  border: none !important;
+  box-shadow: var(--sc-shadow-raised-sm);
+  border-radius: var(--sc-radius-pill) !important;
+  padding: 2px 11px;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+a.tag:hover,
+.tag:hover,
+.cm-s-obsidian span.cm-hashtag:hover {
+  color: var(--sc-sage-deep) !important;
+}
+
+.metadata-container,
+.metadata-properties {
+  background: var(--sc-raised);
+  border: none;
+  box-shadow: var(--sc-shadow-raised-sm);
+  border-radius: var(--sc-radius-card);
+  padding: 12px 16px;
+  margin-bottom: 1.25em;
+}
+
+.metadata-property {
+  border: none;
+  border-radius: 12px;
+}
+
+.metadata-property-key {
+  color: var(--sc-text-faint);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  font-size: 11.5px;
+}
+
+.metadata-add-button {
+  border-radius: var(--sc-radius-pill);
+}
+
+/* ---------------------------------------------
+   Nested clay cards: callouts, quotes, code, tables
+   --------------------------------------------- */
+
+.markdown-rendered .callout,
+.callout {
+  background: var(--sc-raised);
+  border: none;
+  border-radius: var(--sc-radius-card);
+  box-shadow: var(--sc-shadow-raised);
+  padding: 14px 18px 16px;
+  mix-blend-mode: normal;
+}
+
+.callout .callout-title {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--sc-text-title);
+}
+
+.callout[data-callout="info"],
+.callout[data-callout="tip"],
+.callout[data-callout="todo"],
+.callout[data-callout="abstract"],
+.callout[data-callout="success"] {
+  --callout-color: var(--sc-sage-rgb);
+}
+
+.callout[data-callout="warning"],
+.callout[data-callout="caution"],
+.callout[data-callout="important"],
+.callout[data-callout="question"] {
+  --callout-color: var(--sc-apricot-rgb);
+}
+
+.callout[data-callout="error"],
+.callout[data-callout="danger"],
+.callout[data-callout="bug"],
+.callout[data-callout="failure"] {
+  --callout-color: var(--sc-blush-rgb);
+}
+
+.markdown-rendered blockquote,
+.HyperMD-quote,
+.markdown-source-view.mod-cm6 .cm-blockquote,
+.markdown-preview-view blockquote {
+  background: var(--sc-raised);
+  border: none;
+  border-left: none;
+  border-radius: 20px;
+  box-shadow: var(--sc-shadow-inset-sm);
+  padding: 14px 20px;
+  color: var(--sc-text-muted);
+  font-style: normal;
+}
+
+.markdown-rendered blockquote {
+  margin: 1.15em 0;
+}
+
+.markdown-rendered pre,
+.cm-embed-block pre,
+.markdown-rendered .internal-embed pre {
+  background: var(--sc-well) !important;
+  border: none;
+  border-radius: 18px;
+  box-shadow: var(--sc-shadow-inset);
+  padding: 16px 18px;
+}
+
+.markdown-rendered code,
+.cm-s-obsidian span.cm-inline-code {
+  background: var(--sc-well);
+  border: none;
+  border-radius: 8px;
+  box-shadow: var(--sc-shadow-inset-sm);
+  padding: 0.08em 0.45em;
+  font-size: 0.9em;
+  color: var(--sc-sage-deep);
+}
+
+.markdown-rendered pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--sc-text-body);
+  box-shadow: none;
+}
+
+.copy-code-button {
+  border-radius: var(--sc-radius-pill);
+  background: var(--sc-raised);
+  box-shadow: var(--sc-shadow-raised-sm);
+  border: none;
+}
+
+.markdown-rendered table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: none;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--sc-shadow-inset-sm);
+  background: var(--sc-well);
+}
+
+.markdown-rendered th,
+.markdown-rendered td {
+  border-color: rgba(150, 150, 150, 0.18);
+  padding: 9px 14px;
+}
+
+.markdown-rendered th {
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--sc-text-title);
+}
+
+/* Horizontal rule: a shallow recessed groove, not a stroke */
+.markdown-rendered hr,
+.cm-s-obsidian .cm-line.hr {
+  border: none;
+  height: 8px;
+  background: transparent;
+  box-shadow: var(--sc-shadow-inset-sm);
+  border-radius: var(--sc-radius-pill);
+  margin: 1.6em 0;
+}
+
+/* ---------------------------------------------
+   Checkboxes — circular clay, sage only when on
+   --------------------------------------------- */
+
+input[type="checkbox"],
+.task-list-item-checkbox,
+.markdown-rendered .task-list-item-checkbox,
+.cm-s-obsidian input.task-list-item-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: var(--checkbox-size);
+  height: var(--checkbox-size);
+  border-radius: 50%;
+  border: none !important;
+  background: var(--sc-well);
+  box-shadow: var(--sc-shadow-inset-sm);
+  margin-right: 0.45em;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+input[type="checkbox"]:checked,
+.task-list-item-checkbox:checked,
+.markdown-rendered .task-list-item-checkbox:checked,
+.cm-s-obsidian input.task-list-item-checkbox:checked {
+  background: var(--sc-sage);
+  box-shadow: var(--sc-shadow-raised-sm);
+  background-image: none;
+}
+
+input[type="checkbox"]:checked::after,
+.task-list-item-checkbox:checked::after {
+  /* rely on Obsidian's marker; keep the sage fill as the signal */
+}
+
+/* ---------------------------------------------
+   Settings toggles — inset track, raised white thumb
+   --------------------------------------------- */
+
+.checkbox-container {
+  background-color: var(--sc-well) !important;
+  box-shadow: var(--sc-shadow-inset-sm);
+  border: none !important;
+  border-radius: var(--sc-radius-pill) !important;
+  width: 42px;
+  height: 24px;
+}
+
+.checkbox-container.is-enabled {
+  background-color: var(--sc-sage) !important;
+  box-shadow: var(--sc-shadow-inset-sm);
+}
+
+.checkbox-container::after,
+.checkbox-container > .checkbox-container-knob,
+.checkbox-container:after {
+  background: var(--sc-knob) !important;
+  box-shadow: var(--sc-shadow-knob) !important;
+  border: none !important;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+
+/* ---------------------------------------------
+   Sliders — recessed track, raised clay knob
+   --------------------------------------------- */
+
+input[type="range"],
+.slider {
+  background: transparent;
+}
+
+input[type="range"]::-webkit-slider-runnable-track,
+.slider::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: var(--sc-radius-pill);
+  background: var(--sc-well);
+  box-shadow: var(--sc-shadow-inset-sm);
+  border: none;
+}
+
+input[type="range"]::-webkit-slider-thumb,
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--sc-knob);
+  border: none;
+  box-shadow: var(--sc-shadow-knob);
+}
+
+/* ---------------------------------------------
+   Buttons, menus, modals, prompts
+   --------------------------------------------- */
+
+button,
+.mod-cta,
+.clickable-icon,
+.mobile-navbar-action {
+  border: none;
+}
+
+button:not(.clickable-icon) {
+  background: var(--sc-raised);
+  color: var(--sc-text-body);
+  border-radius: var(--sc-radius-pill);
+  box-shadow: var(--sc-shadow-raised-sm);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+button:not(.clickable-icon):hover {
+  background: var(--sc-raised);
+  box-shadow: var(--sc-shadow-raised);
+  color: var(--sc-text-title);
+}
+
+button.mod-cta {
+  background: var(--sc-sage);
+  color: var(--sc-text-on-sage);
+  box-shadow: var(--sc-shadow-raised-sm);
+}
+
+button.mod-cta:hover {
+  background: var(--sc-sage-hover);
+  color: var(--sc-text-on-sage);
+}
+
+button.mod-warning {
+  background: var(--sc-blush);
+  color: var(--sc-text-title);
+}
+
+.modal,
+.prompt,
+.suggestion-container,
+.menu,
+.document-search-container {
+  background: var(--sc-shell) !important;
+  border: none !important;
+  border-radius: 28px !important;
+  box-shadow: var(--sc-shadow-shell) !important;
+}
+
+.modal-title {
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--sc-text-title);
+}
+
+.modal .vertical-tab-header,
+.vertical-tabs-container .vertical-tab-header {
+  background: transparent !important;
+  border: none !important;
+}
+
+.vertical-tab-header-group-title {
+  color: var(--sc-text-faint);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  font-size: 11px;
+}
+
+.vertical-tab-nav-item {
+  border-radius: var(--sc-radius-pill);
+  border: none;
+  color: var(--sc-text-body);
+}
+
+.vertical-tab-nav-item.is-active,
+.vertical-tab-nav-item:hover {
+  background: var(--sc-raised) !important;
+  box-shadow: var(--sc-shadow-raised-sm);
+  color: var(--sc-text-title);
+}
+
+.setting-item {
+  border-color: transparent;
+}
+
+.setting-item-name {
+  font-weight: 500;
+  color: var(--sc-text-title);
+}
+
+.setting-item-description {
+  color: var(--sc-text-muted);
+}
+
+.menu-item {
+  border-radius: 12px;
+  color: var(--sc-text-body);
+}
+
+.menu-item:hover,
+.menu-item.is-selected {
+  background: var(--sc-well);
+  color: var(--sc-text-title);
+}
+
+.tooltip {
+  background: var(--sc-raised);
+  color: var(--sc-text-body);
+  border: none;
+  border-radius: 12px;
+  box-shadow: var(--sc-shadow-raised-sm);
+}
+
+.notice {
+  background: var(--sc-raised) !important;
+  color: var(--sc-text-body) !important;
+  border: none !important;
+  border-radius: 16px;
+  box-shadow: var(--sc-shadow-raised);
+}
+
+/* ---------------------------------------------
+   Images, embeds, kbd, progress
+   --------------------------------------------- */
+
+.markdown-rendered img,
+.internal-embed img,
+.markdown-source-view img {
+  border-radius: 18px;
+}
+
+.internal-embed,
+.markdown-embed,
+.cm-embed-block {
+  border: none;
+  border-radius: 18px;
+  background: var(--sc-raised);
+  box-shadow: var(--sc-shadow-inset-sm);
+}
+
+.markdown-rendered kbd,
+kbd {
+  background: var(--sc-raised);
+  border: none;
+  border-radius: 8px;
+  box-shadow: var(--sc-shadow-raised-sm);
+  color: var(--sc-text-muted);
+  font-family: var(--font-monospace-theme);
+  font-size: 0.85em;
+  padding: 0.1em 0.45em;
+}
+
+progress,
+.progress-bar,
+.loading-bar {
+  background: var(--sc-well);
+  border-radius: var(--sc-radius-pill);
+  box-shadow: var(--sc-shadow-inset-sm);
+  overflow: hidden;
+}
+
+/* ---------------------------------------------
+   Graph, canvas, PDF, empty states — stay in the clay
+   --------------------------------------------- */
+
+.graph-view.color-fill,
+.graph-controls {
+  --graph-line: rgba(150, 150, 150, 0.28);
+}
+
+.graph-controls,
+.canvas-control-item,
+.canvas-card-menu {
+  background: var(--sc-shell);
+  border: none;
+  border-radius: 18px;
+  box-shadow: var(--sc-shadow-raised-sm);
+}
+
+.canvas-node-container .canvas-node {
+  border-radius: 22px;
+}
+
+.empty-state,
+.empty-state-container {
+  color: var(--sc-text-muted);
+}
+
+.search-result-file-title {
+  color: var(--sc-text-title);
+  font-weight: 500;
+}
+
+.search-result-file-match {
+  background: var(--sc-raised);
+  border-radius: 12px;
+  box-shadow: var(--sc-shadow-inset-sm);
+}
+
+.tree-item-flair {
+  background: var(--sc-raised);
+  color: var(--sc-text-faint);
+  border-radius: var(--sc-radius-pill);
+  box-shadow: var(--sc-shadow-raised-sm);
+}
+
+/* ---------------------------------------------
+   Scrollbars, selection, caret extras
+   --------------------------------------------- */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sc-scroll-thumb);
+  border-radius: var(--sc-radius-pill);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------------------------------------------
+   Mobile / narrow — shrink the shell inset
+   --------------------------------------------- */
+
+.is-mobile .horizontal-main-container,
+.is-phone .horizontal-main-container {
+  margin: 8px;
+  padding: 8px;
+  border-radius: 28px;
+}
+
+.is-mobile .status-bar,
+.is-phone .status-bar {
+  margin: 0 8px 8px;
+}
+
+/* ---------------------------------------------
+   Framed window — keep the title bar on the studio gray
+   --------------------------------------------- */
+
+.is-framed .titlebar,
+.titlebar.mod-macos,
+.titlebar.mod-win32,
+.titlebar.mod-linux {
+  background-color: var(--sc-studio) !important;
+}
+
+/*
+MIT License
+
+Copyright (c) 2026 NANA
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/

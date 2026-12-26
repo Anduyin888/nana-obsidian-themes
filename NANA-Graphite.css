@@ -1,0 +1,450 @@
+/*
+ * NANA Graphite 1.0.0
+ * Warm stone, graphite shell, quiet paper, electric citron.
+ * Pure CSS. No plugins, remote resources, or changes to note content.
+ */
+
+/* Palette — light is the reference design; dark is a companion. */
+body.theme-light {
+  --ng-shell: #494d46;
+  --ng-shell-hover: #60665b;
+  --ng-shell-text: #f0f2e9;
+  --ng-canvas: #dfe1d7;
+  --ng-paper: #f5f6f0;
+  --ng-card: #fafbf6;
+  --ng-ink: #2d332b;
+  --ng-muted: #5a6254;
+  --ng-lime: #e3ff62;
+  --ng-lime-soft: #eaf0cd;
+  --ng-link: #53651c;
+  --ng-line: #c7cdbf;
+  --ng-focus: #6a7d25;
+  --ng-tab-active: #f0f3e7;
+  --ng-tab-active-text: #2d332b;
+  --ng-shadow: 0 4px 20px rgb(44 51 39 / 4%);
+  --color-base-00: #f5f6f0;
+  --color-base-05: #eff1e8;
+  --color-base-10: #e8ebe0;
+  --color-base-20: #dfe1d7;
+  --color-base-25: #d5d9cb;
+  --color-base-30: #c7cdbf;
+  --color-base-35: #aeb6a4;
+  --color-base-40: #939e87;
+  --color-base-50: #717a66;
+  --color-base-60: #5a6254;
+  --color-base-70: #464e3f;
+  --color-base-100: #2d332b;
+  --text-faint: #717a66;
+  --background-modifier-hover: rgb(68 80 48 / 7%);
+  --background-modifier-active-hover: rgb(68 80 48 / 11%);
+  --text-selection: rgb(180 202 81 / 29%);
+  --text-highlight-bg: #e8f5a5;
+  --code-background: #e8ebe0;
+  --code-normal: #45502f;
+  --blockquote-background-color: #edf0e2;
+  --graph-line: #b3bba8;
+  --graph-node: #727e60;
+  --graph-node-focused: #586b23;
+  --graph-node-tag: #7d9540;
+}
+
+body.theme-dark {
+  --ng-shell: #242923;
+  --ng-shell-hover: #454d3f;
+  --ng-shell-text: #eef2e5;
+  --ng-canvas: #30362e;
+  --ng-paper: #383f34;
+  --ng-card: #40483b;
+  --ng-ink: #eef2e5;
+  --ng-muted: #bac4ad;
+  --ng-lime: #dced72;
+  --ng-lime-soft: #46502f;
+  --ng-link: #dced89;
+  --ng-line: #555f4a;
+  --ng-focus: #dced72;
+  --ng-tab-active: #e0ecb3;
+  --ng-tab-active-text: #283020;
+  --ng-shadow: 0 4px 20px rgb(0 0 0 / 10%);
+  --color-base-00: #383f34;
+  --color-base-05: #343b30;
+  --color-base-10: #30362e;
+  --color-base-20: #30362e;
+  --color-base-25: #454e3e;
+  --color-base-30: #555f4a;
+  --color-base-35: #69765c;
+  --color-base-40: #819172;
+  --color-base-50: #9daa90;
+  --color-base-60: #bac4ad;
+  --color-base-70: #d3dcc7;
+  --color-base-100: #eef2e5;
+  --text-faint: #9daa90;
+  --background-modifier-hover: rgb(220 237 114 / 8%);
+  --background-modifier-active-hover: rgb(220 237 114 / 12%);
+  --text-selection: rgb(220 237 114 / 23%);
+  --text-highlight-bg: #536036;
+  --code-background: #2d3429;
+  --code-normal: #d4e1b7;
+  --blockquote-background-color: #404b34;
+  --graph-line: #646f58;
+  --graph-node: #b1bf9c;
+  --graph-node-focused: #dced72;
+  --graph-node-tag: #b5c86a;
+}
+
+/* Native tokens keep menus, search, editors and plugins consistent. */
+body.theme-light,
+body.theme-dark {
+  --font-interface-theme: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-text-theme: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --background-primary: var(--ng-paper);
+  --background-primary-alt: var(--ng-card);
+  --background-secondary: var(--ng-canvas);
+  --background-secondary-alt: var(--ng-canvas);
+  --background-modifier-border: var(--ng-line);
+  --background-modifier-border-hover: var(--ng-muted);
+  --background-modifier-border-focus: var(--ng-focus);
+  --background-modifier-form-field: var(--ng-card);
+  --background-modifier-box-shadow: rgb(35 42 30 / 12%);
+  --text-normal: var(--ng-ink);
+  --text-muted: var(--ng-muted);
+  --text-accent: var(--ng-link);
+  --text-accent-hover: var(--ng-ink);
+  --text-on-accent: #293021;
+  --text-on-accent-inverted: #293021;
+  --color-accent: var(--ng-lime);
+  --color-accent-1: var(--ng-lime);
+  --color-accent-2: var(--ng-lime);
+  --interactive-normal: var(--ng-card);
+  --interactive-hover: var(--ng-lime-soft);
+  --interactive-accent: var(--ng-lime);
+  --interactive-accent-hover: #d4ed64;
+  --interactive-accent-hsl: 71, 100%, 69%;
+  --interactive-success: #6c8a42;
+  --icon-color: var(--ng-muted);
+  --icon-color-hover: var(--ng-ink);
+  --icon-color-active: var(--ng-ink);
+  --icon-color-focused: var(--ng-ink);
+  --icon-stroke: 1.65px;
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 18px;
+  --radius-xl: 24px;
+  --input-radius: 18px;
+  --input-shadow: none;
+  --input-shadow-hover: none;
+  --slider-thumb-border-width: 1px;
+  --slider-thumb-border-color: var(--ng-line);
+  --toggle-thumb-color: #fafbf6;
+  --checkbox-radius: 5px;
+  --checkbox-color: var(--ng-lime);
+  --checkbox-color-hover: #d4ed64;
+  --checkbox-border-color: var(--ng-muted);
+  --checkbox-border-color-hover: var(--ng-focus);
+  --checkbox-marker-color: #293021;
+  --checklist-done-color: var(--ng-muted);
+  --checklist-done-decoration: line-through;
+  --file-line-width: 800px;
+  --line-height-normal: 1.8;
+  --file-margins: 30px 38px 60px;
+  --inline-title-size: 2em;
+  --inline-title-weight: 600;
+  --inline-title-line-height: 1.35;
+  --inline-title-margin-bottom: 1.15em;
+  --h1-size: 1.75em;
+  --h2-size: 1.4em;
+  --h3-size: 1.18em;
+  --h1-weight: 600;
+  --h2-weight: 600;
+  --h3-weight: 600;
+  --heading-spacing: 1.6em;
+  --bold-weight: 650;
+  --link-color: var(--ng-link);
+  --link-color-hover: var(--ng-ink);
+  --link-external-color: var(--ng-link);
+  --link-external-color-hover: var(--ng-ink);
+  --link-unresolved-color: var(--ng-link);
+  --link-decoration: underline;
+  --link-decoration-hover: underline;
+  --tag-color: var(--ng-ink);
+  --tag-color-hover: var(--ng-ink);
+  --tag-background: var(--ng-lime-soft);
+  --tag-background-hover: var(--ng-lime-soft);
+  --tag-border-color: var(--ng-line);
+  --tag-border-color-hover: var(--ng-focus);
+  --tag-border-width: 1px;
+  --tag-radius: 999px;
+  --tag-padding-x: 0.65em;
+  --tag-padding-y: 0.15em;
+  --tag-size: 0.8em;
+  --blockquote-border-color: var(--ng-focus);
+  --blockquote-border-thickness: 2px;
+  --blockquote-color: var(--ng-ink);
+  --callout-radius: 18px;
+  --callout-padding: 18px 22px;
+  --callout-border-width: 1px;
+  --callout-border-opacity: 0.22;
+  --callout-title-size: 1em;
+  --callout-title-weight: 600;
+  --code-radius: 10px;
+  --code-size: 0.88em;
+  --table-header-background: var(--ng-canvas);
+  --table-header-background-hover: var(--ng-canvas);
+  --table-header-color: var(--ng-ink);
+  --table-header-weight: 600;
+  --table-border-color: var(--ng-line);
+  --table-row-alt-background: var(--background-modifier-hover);
+  --table-row-background-hover: var(--ng-lime-soft);
+  --table-cell-vertical-alignment: top;
+  --table-white-space: normal;
+  --nav-item-color: var(--ng-muted);
+  --nav-item-color-active: var(--ng-ink);
+  --nav-item-color-hover: var(--ng-ink);
+  --nav-item-color-highlighted: var(--ng-link);
+  --nav-item-background-active: var(--ng-lime-soft);
+  --nav-item-background-hover: var(--background-modifier-hover);
+  --nav-item-background-selected: var(--ng-lime-soft);
+  --nav-item-radius: 12px;
+  --nav-item-padding: 7px 10px 7px 24px;
+  --nav-item-parent-padding: 7px 10px 7px 24px;
+  --nav-item-weight-active: 600;
+  --nav-indentation-guide-color: var(--ng-line);
+  --vault-profile-color: var(--ng-ink);
+  --vault-profile-radius: 16px;
+  --search-result-background: var(--ng-card);
+  --search-result-file-title-color: var(--ng-ink);
+  --search-result-file-matched-text-color: var(--ng-ink);
+  --search-result-file-matched-text-background: var(--ng-lime-soft);
+  --divider-color: transparent;
+  --divider-color-hover: var(--ng-focus);
+  --divider-width: 1px;
+  --divider-width-hover: 2px;
+  --metadata-background: var(--ng-card);
+  --metadata-border-color: var(--ng-line);
+  --metadata-border-width: 1px;
+  --metadata-border-radius: 14px;
+  --metadata-padding: 12px 16px;
+  --metadata-label-text-color: var(--ng-muted);
+  --prompt-border-color: var(--ng-line);
+  --prompt-border-width: 1px;
+  --modal-background: var(--ng-paper);
+  --modal-border-color: var(--ng-line);
+  --modal-radius: 24px;
+  --modal-border-width: 1px;
+  --menu-background: var(--ng-card);
+  --menu-border-color: var(--ng-line);
+  --menu-radius: 16px;
+  --menu-padding: 7px;
+  --hr-color: var(--ng-line);
+  --indentation-guide-color: var(--ng-line);
+  --indentation-guide-color-active: var(--ng-focus);
+  --canvas-background: var(--ng-canvas);
+  --canvas-card-label-color: var(--ng-muted);
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: color-mix(in srgb, var(--ng-muted) 25%, transparent);
+  --scrollbar-active-thumb-bg: color-mix(in srgb, var(--ng-muted) 45%, transparent);
+}
+
+/* The graphite frame is desktop-only: phone toolbars keep native sizing. */
+body:not(.is-mobile) {
+  --header-height: 46px;
+  --titlebar-background: var(--ng-shell);
+  --titlebar-background-focused: var(--ng-shell);
+  --titlebar-text-color: var(--ng-shell-text);
+  --titlebar-text-color-focused: var(--ng-shell-text);
+  --ribbon-background: var(--ng-shell);
+  --ribbon-background-collapsed: var(--ng-shell);
+  --ribbon-width: 46px;
+  --tab-container-background: var(--ng-shell);
+  --sidebar-tab-container-background: var(--ng-shell);
+  --tab-background-active: var(--ng-tab-active);
+  --tab-background-hover: var(--ng-shell-hover);
+  --tab-inner-background-hover: transparent;
+  --tab-text-color: var(--ng-shell-text);
+  --tab-text-color-focused: var(--ng-shell-text);
+  --tab-text-color-active: var(--ng-tab-active-text);
+  --tab-text-color-focused-active: var(--ng-tab-active-text);
+  --tab-text-color-focused-active-current: var(--ng-tab-active-text);
+  --tab-text-color-focused-highlighted: var(--ng-lime);
+  --tab-radius: 999px;
+  --tab-radius-active: 999px;
+  --tab-curve: 0px;
+  --tab-outline-width: 0px;
+  --tab-divider-color: transparent;
+  --tab-font-weight: 500;
+  --file-header-background: var(--ng-paper);
+  --file-header-background-focused: var(--ng-paper);
+  --file-header-border: 1px solid var(--ng-line);
+  --file-header-font-size: 12px;
+  --status-bar-background: var(--ng-shell);
+  --status-bar-text-color: var(--ng-shell-text);
+  --status-bar-border-color: transparent;
+  --status-bar-radius: 14px 0 0 0;
+  --status-bar-font-size: 11px;
+}
+
+body:not(.is-mobile) .workspace,
+body:not(.is-mobile) .workspace-split,
+body:not(.is-mobile) .workspace-split.mod-root {
+  background-color: var(--ng-shell);
+}
+body:not(.is-mobile) .workspace-tabs:not(.mod-stacked) > .workspace-tab-container {
+  margin: 0 5px 7px;
+  border: 1px solid color-mix(in srgb, var(--ng-line) 65%, transparent);
+  border-radius: 22px;
+  box-shadow: var(--ng-shadow);
+}
+body:not(.is-mobile) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-container {
+  border-radius: 25px;
+}
+body:not(.is-mobile) .workspace-tab-header-container-inner {
+  margin-top: 7px;
+  margin-bottom: 7px;
+  gap: 5px;
+}
+body:not(.is-mobile) .workspace-tabs:not(.mod-stacked) .workspace-tab-header {
+  padding: 0 5px;
+}
+body:not(.is-mobile) .workspace-tabs:not(.mod-stacked) .workspace-tab-header:not(.is-active) {
+  background-color: rgb(255 255 255 / 8%);
+}
+body:not(.is-mobile) .workspace-tabs:not(.mod-stacked) .workspace-tab-header::before,
+body:not(.is-mobile) .workspace-tabs:not(.mod-stacked) .workspace-tab-header::after {
+  display: none;
+}
+body:not(.is-mobile) .workspace-tab-header-container,
+body:not(.is-mobile) .workspace-ribbon,
+body:not(.is-mobile) .status-bar {
+  --icon-color: var(--ng-shell-text);
+  --icon-color-hover: var(--ng-lime);
+  --icon-color-active: var(--ng-lime);
+  --icon-color-focused: var(--ng-lime);
+}
+body:not(.is-mobile) .workspace-tab-header.is-active {
+  --icon-color: var(--ng-tab-active-text);
+  --icon-color-hover: var(--ng-tab-active-text);
+  --icon-color-focused: var(--ng-tab-active-text);
+}
+body:not(.is-mobile) .workspace-split:is(.mod-primary-split, .mod-secondary-split) .workspace-tab-header-container .workspace-tab-header {
+  padding: 0;
+}
+body:not(.is-mobile) .workspace-split:is(.mod-primary-split, .mod-secondary-split) .workspace-tab-header-container .workspace-tab-header.is-active {
+  background-color: var(--ng-lime);
+  --icon-color: #293021;
+  --icon-color-hover: #293021;
+  --icon-color-focused: #293021;
+}
+body:not(.is-mobile) .workspace-split:is(.mod-primary-split, .mod-secondary-split) .workspace-tab-header-container-inner {
+  gap: 3px;
+}
+body:not(.is-mobile) .workspace-ribbon .clickable-icon {
+  border-radius: 50%;
+  margin-bottom: 5px;
+}
+body:not(.is-mobile) .workspace-ribbon .clickable-icon:hover,
+body:not(.is-mobile) .workspace-ribbon .clickable-icon.is-active {
+  background-color: var(--ng-lime);
+  color: #293021;
+}
+body:not(.is-mobile) .sidebar-toggle-button .clickable-icon:hover,
+body:not(.is-mobile) .workspace-tab-header-new-tab .clickable-icon:hover {
+  background-color: var(--ng-shell-hover);
+}
+body:not(.is-mobile) .workspace-sidedock-vault-profile {
+  margin: 0 5px 7px;
+  background-color: var(--ng-canvas);
+  border-radius: 16px;
+  border-top: none;
+}
+
+/* File navigation: rounded selection and a small citron locator. */
+.nav-files-container { padding-inline: 10px; }
+.nav-file-title.is-active {
+  box-shadow: inset 3px 0 0 var(--ng-focus);
+}
+.nav-header { padding-top: 12px; padding-bottom: 9px; }
+.nav-buttons-container { gap: 5px; }
+.nav-action-button {
+  background-color: var(--ng-card);
+  border: 1px solid color-mix(in srgb, var(--ng-line) 65%, transparent);
+  border-radius: 50%;
+  padding: 7px;
+}
+.nav-action-button:hover { background-color: var(--ng-lime-soft); }
+.tree-item-self.is-active { font-weight: 600; }
+.search-result-file-title { border-radius: 10px; }
+
+/* Reading and Live Preview share the same typographic treatment. */
+.markdown-rendered h1, .markdown-rendered h2, .markdown-rendered h3,
+.markdown-source-view .HyperMD-header { letter-spacing: -0.015em; }
+.markdown-rendered a { text-underline-offset: 3px; }
+.markdown-rendered mark { border-radius: 4px; padding-inline: 2px; }
+.markdown-rendered blockquote {
+  border-radius: 0 14px 14px 0;
+  padding: 10px 20px;
+}
+.markdown-rendered pre {
+  border: 1px solid var(--ng-line);
+  border-radius: 14px;
+}
+.markdown-rendered :is(th, td) { padding: 10px 14px; }
+.markdown-rendered table { font-size: 0.93em; }
+.markdown-rendered .callout { box-shadow: var(--ng-shadow); }
+.callout[data-callout="note"],
+.callout[data-callout="abstract"],
+.callout[data-callout="summary"] {
+  --callout-color: 112, 132, 64;
+  background-color: var(--ng-card);
+}
+.callout[data-callout="tip"] {
+  --callout-color: 112, 132, 64;
+  background-color: var(--ng-lime-soft);
+}
+.theme-dark .callout[data-callout="note"],
+.theme-dark .callout[data-callout="abstract"],
+.theme-dark .callout[data-callout="summary"],
+.theme-dark .callout[data-callout="tip"] {
+  --callout-color: 198, 218, 133;
+}
+.callout[data-callout="note"] .callout-title,
+.callout[data-callout="tip"] .callout-title { color: var(--ng-ink); }
+
+/* Canvas cards retain their semantic user-selected colors. */
+.canvas-node-container { border-radius: 20px; }
+.canvas-controls-group {
+  border-radius: 16px;
+  border-color: var(--ng-line);
+  box-shadow: var(--ng-shadow);
+}
+
+/* Claudian: soften the composer; retain provider and mode colors. */
+body .claudian-input-wrapper { border-radius: 20px; }
+body .claudian-header { border-bottom: 1px solid var(--ng-line); }
+
+/* Accessible focus without flashing or movement. */
+button:focus-visible,
+.clickable-icon:focus-visible,
+.nav-file-title:focus-visible,
+.nav-folder-title:focus-visible {
+  outline: 2px solid var(--ng-focus);
+  outline-offset: 2px;
+}
+body:not(.is-mobile) .workspace-ribbon .clickable-icon:focus-visible,
+body:not(.is-mobile) .workspace-tab-header-container .clickable-icon:focus-visible {
+  outline-color: var(--ng-lime);
+}
+
+/* Compact windows keep the same character with smaller gutters. */
+@media (max-width: 1000px) {
+  body { --file-margins: 24px 22px 52px; }
+  body:not(.is-mobile) .workspace-tabs:not(.mod-stacked) > .workspace-tab-container {
+    margin-inline: 3px;
+    border-radius: 18px;
+  }
+}
+body.is-mobile {
+  --file-margins: 20px 20px 48px;
+  --inline-title-size: 1.75em;
+  --table-cell-padding: 8px 10px;
+  --mobile-toolbar-background: var(--ng-canvas);
+  --mobile-sidebar-background: var(--ng-canvas);
+}
